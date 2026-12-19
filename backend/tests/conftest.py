@@ -1,4 +1,9 @@
 import os
+
+# Must be set before any app module is imported, because app.core.config
+# selects the environment at import time.
+os.environ["APP_ENV"] = "test"
+
 import pytest
 from sqlalchemy import create_engine
 from sqlalchemy.orm import sessionmaker
@@ -14,11 +19,9 @@ from app.core.security.cookies import (
 
 from app.middleware.rate_limit import is_allowed
 
-os.environ["APP_ENV"] = "test"
-
 from app.main import app
 from app.db.session import Base, get_db
-from app.cache.redis import redis_client
+from app.integrations.redis.client import redis_client
 from app.services.auth import verify_google_token
 from app.core.config import DATABASE_URL
 

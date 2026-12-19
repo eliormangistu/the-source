@@ -29,7 +29,7 @@ def test_invalid_reset_token_returns_http_400(client):
         "/auth/reset-password",
         json={
             "token": "x" * 32,
-            "new_password": "new-password123",
+            "new_password": "New-password123",
         },
     )
 

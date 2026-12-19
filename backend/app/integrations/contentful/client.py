@@ -1,3 +1,5 @@
+from functools import lru_cache
+
 from contentful import Client
 
 from app.core.config import (
@@ -11,11 +13,21 @@ from app.core.logger import ServiceLogger
 
 logger = ServiceLogger("contentful")
 
-client = Client(
-    SPACE_ID,
-    ACCESS_TOKEN,
-    environment="master",
-)
+
+
+@lru_cache(maxsize=1)
+def get_client() -> Client:
+    """Create the Contentful client on first use.
+
+    The SDK validates credentials over the network when it is constructed, so
+    building it at import time made the whole app (and the test suite) depend
+    on network access and real credentials just to be imported.
+    """
+    return Client(
+        SPACE_ID,
+        ACCESS_TOKEN,
+        environment="master",
+    )
 
 
 def get_all_content() -> dict[str, dict]:
@@ -36,7 +48,7 @@ def get_all_content() -> dict[str, dict]:
             "he": HE_ENTRY_ID,
             "en": EN_ENTRY_ID,
         }.items():
-            entry = client.entry(entry_id)
+            entry = get_client().entry(entry_id)
 
             logger.info(
                 f"Language: {language}, Entry ID: {entry.id}, Fields: {entry.fields()}",
