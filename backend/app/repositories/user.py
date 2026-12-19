@@ -2,10 +2,10 @@ from app.core.exceptions import UserAlreadyExistsException
 from sqlalchemy import select
 from sqlalchemy.orm import Session
 
-from app.models import User, UserAuth
+from app.models import User, Auth
 from app.core.logger import ServiceLogger
 from app.core.security.password import hash_password
-from app.repositories.user_auth import create as create_user_auth
+from app.repositories.auth import create as create_auth
 
 
 logger = ServiceLogger("user_repository")
@@ -153,14 +153,14 @@ def register_user(
 
     password_hash = hash_password(password)
 
-    user_auth = UserAuth(
+    auth = Auth(
         user_id=user.id,
         password_hash=password_hash,
     )
 
-    create_user_auth(
+    create_auth(
         db=db,
-        user_auth=user_auth,
+        auth=auth,
     )
 
     logger.info(

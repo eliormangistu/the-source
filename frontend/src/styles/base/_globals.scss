@@ -10,18 +10,14 @@
   flex-direction: column;
 
   background:
-    radial-gradient(ellipse at 12% 8%, var(--color-ai-soft), transparent 32%),
-    radial-gradient(
-      ellipse at 88% 18%,
-      var(--color-orange-soft),
-      transparent 30%
-    ),
-    linear-gradient(
-      135deg,
-      var(--color-background-start) 0%,
+    radial-gradient(ellipse at 12% 8%, var(--color-sage-soft), transparent 32%),
+    radial-gradient(ellipse at 88% 18%,
+      var(--color-citrus-soft),
+      transparent 30%),
+    linear-gradient(135deg,
+      var(--color-cream-start) 0%,
       var(--color-cream) 55%,
-      var(--color-background-end) 100%
-    );
+      var(--color-cream-end) 100%);
 
   &::before {
     position: absolute;

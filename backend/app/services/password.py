@@ -8,11 +8,11 @@ from sqlalchemy.orm import Session
 from app.core.config import FRONTEND_URL
 from app.core.logger import ServiceLogger
 from app.core.security.password import hash_password
-from app.models.password import PasswordResetToken
+from app.models.password import Password
 from app.repositories.user import get_by_email
-from app.repositories.user_auth import (
+from app.repositories.auth import (
     get_by_user_id,
-    add as add_user_auth,
+    add as add_auth,
 )
 from app.repositories.password import (
     add,
@@ -20,10 +20,8 @@ from app.repositories.password import (
     delete_by_user_id,
 )
 from app.services.email import send_email
-from app.models.user_auth import UserAuth
-from app.constants.auth import (
-    TOKEN_EXPIRATION_MINUTES
-)
+from app.models.auth import Auth
+from app.constants.auth import TOKEN_EXPIRATION_MINUTES
 from app.core.exceptions import CompromisedPasswordException
 from app.integrations.haveibeenpwned.client import HIBPClient
 
@@ -58,7 +56,7 @@ def request_password_reset(
     raw_token = secrets.token_urlsafe(32)
     token_hash = hash_reset_token(raw_token)
 
-    reset_token = PasswordResetToken(
+    reset_token = Password(
         user_id=user.id,
         token_hash=token_hash,
         expires_at=(
@@ -166,28 +164,28 @@ def reset_password(
     # Preserve user_id before deleting the reset token.
     user_id = reset_token.user_id
 
-    user_auth = get_by_user_id(
+    auth = get_by_user_id(
         db=db,
         user_id=user_id,
     )
-    
+
     verify_password_security(new_password)
 
     try:
         password_hash = hash_password(new_password)
 
-        if user_auth is None:
-            user_auth = UserAuth(
+        if auth is None:
+            auth = Auth(
                 user_id=user_id,
                 password_hash=password_hash,
             )
 
-            add_user_auth(
+            add_auth(
                 db=db,
-                user_auth=user_auth,
+                auth=auth,
             )
         else:
-            user_auth.password_hash = password_hash
+            auth.password_hash = password_hash
 
         delete_by_user_id(
             db=db,

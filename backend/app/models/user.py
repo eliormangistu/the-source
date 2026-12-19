@@ -7,8 +7,7 @@ from sqlalchemy.orm import Mapped, mapped_column, relationship
 from app.db.session import Base
 
 if TYPE_CHECKING:
-    from app.models.cv import CV
-    from app.models.user_auth import UserAuth
+    from app.models.auth import Auth
 
 
 class User(Base):
@@ -51,14 +50,8 @@ class User(Base):
         onupdate=lambda: datetime.now(timezone.utc).replace(tzinfo=None),
     )
 
-    cvs: Mapped[list["CV"]] = relationship(
-        "CV",
-        back_populates="user",
-        cascade="all, delete-orphan",
-    )
-
-    auth: Mapped["UserAuth"] = relationship(
-        "UserAuth",
+    auth: Mapped["Auth"] = relationship(
+        "Auth",
         back_populates="user",
         uselist=False,
         cascade="all, delete-orphan",

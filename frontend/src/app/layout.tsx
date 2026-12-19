@@ -2,14 +2,18 @@ import type { Metadata } from "next";
 
 import "./global.scss";
 
-import Header from "./layout/Header";
-import Footer from "./layout/Footer";
-import Providers from "./providers";
+import Header from "../components/layout/Header";
+import Footer from "../components/layout/Footer";
+import Providers from "./providers/providers";
 
 export const metadata: Metadata = {
-  title: "Job Matcher",
-  description: "Find jobs that match your skills and experience.",
+  title: {
+    default: "THE SOURCE",
+    template: "%s | THE SOURCE",
+  },
+  description: "Discover the art and science of personal perfumery.",
 };
+
 
 export default function RootLayout({
   children,

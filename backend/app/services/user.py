@@ -1,7 +1,7 @@
 from app.core.security.password import hash_password, verify_password
 from sqlalchemy.orm import Session
 from fastapi import UploadFile
-from app.models import User, UserAuth
+from app.models import User, Auth
 from app.core.logger import ServiceLogger
 from app.repositories.user import (
     add as add_user,
@@ -12,8 +12,8 @@ from app.repositories.user import (
     create,
     update as update_user,
 )
-from app.repositories.user_auth import (
-    add as add_user_auth,
+from app.repositories.auth import (
+    add as add_auth,
 )
 from app.services.avatar import (
     upload_avatar,
@@ -25,7 +25,7 @@ from app.core.exceptions import (
     UserAlreadyExistsException,
     InvalidUserNameException,
 )
-from app.repositories.user_auth import get_by_user_id
+from app.repositories.auth import get_by_user_id
 from app.services.password import verify_password_security
 from app.core.error_messages import ErrorMessage
 
@@ -169,14 +169,14 @@ def register_user(
 
         password_hash = hash_password(password)
 
-        user_auth = UserAuth(
+        auth = Auth(
             user_id=user.id,
             password_hash=password_hash,
         )
 
-        add_user_auth(
+        add_auth(
             db=db,
-            user_auth=user_auth,
+            auth=auth,
         )
 
         db.commit()
@@ -218,12 +218,12 @@ def login_user(
         )
         raise AuthenticationException("Invalid email or password")
 
-    user_auth = get_by_user_id(
+    auth = get_by_user_id(
         db=db,
         user_id=user.id,
     )
 
-    if user_auth is None:
+    if auth is None:
         logger.warning(
             "User login failed",
             action="login_user",
@@ -234,7 +234,7 @@ def login_user(
 
     if not verify_password(
         password,
-        user_auth.password_hash,
+        auth.password_hash,
     ):
         logger.warning(
             "User login failed",
@@ -275,15 +275,15 @@ def delete_user(
     )
 
 
-def update_user_profile(
+def update_user_account(
     db: Session,
     user: User,
     name: str | None = None,
     avatar_file: UploadFile | None = None,
 ) -> User:
     logger.info(
-        "Updating user profile",
-        action="update_user_profile",
+        "Updating user account",
+        action="update_user_account",
         user_id=user.id,
     )
 
@@ -340,8 +340,8 @@ def update_user_profile(
             )
 
     logger.info(
-        "User profile updated",
-        action="update_user_profile",
+        "User account updated",
+        action="update_user_account",
         user_id=user.id,
     )
 

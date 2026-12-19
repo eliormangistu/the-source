@@ -2,7 +2,7 @@ from sqlalchemy import select
 from sqlalchemy.orm import Session
 
 from app.core.logger import ServiceLogger
-from app.models.password import PasswordResetToken
+from app.models.password import Password
 
 
 logger = ServiceLogger("password_reset_token_repository")
@@ -11,15 +11,13 @@ logger = ServiceLogger("password_reset_token_repository")
 def get_by_token_hash(
     db: Session,
     token_hash: str,
-) -> PasswordResetToken | None:
+) -> Password | None:
     logger.info(
         "Fetching password reset token",
         action="get_by_token_hash",
     )
 
-    token = db.scalar(
-        select(PasswordResetToken).where(PasswordResetToken.token_hash == token_hash)
-    )
+    token = db.scalar(select(Password).where(Password.token_hash == token_hash))
 
     logger.info(
         "Password reset token lookup completed",
@@ -32,8 +30,8 @@ def get_by_token_hash(
 
 def add(
     db: Session,
-    token: PasswordResetToken,
-) -> PasswordResetToken:
+    token: Password,
+) -> Password:
     logger.info(
         "Adding password reset token",
         action="add",
@@ -62,7 +60,7 @@ def delete_by_user_id(
         user_id=user_id,
     )
 
-    db.query(PasswordResetToken).filter(PasswordResetToken.user_id == user_id).delete(
+    db.query(Password).filter(Password.user_id == user_id).delete(
         synchronize_session=False
     )
 

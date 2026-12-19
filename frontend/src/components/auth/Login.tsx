@@ -11,7 +11,7 @@ import { routes } from "@/routes/routes";
 import { useContent } from "@/hooks/content";
 import { ApiError } from "@/lib/api-error";
 import { ErrorMessage } from "@/constants/messages";
-import { Button, Card, Input } from "@/features/ui";
+import { Button, Card, Input } from "@/components/ui";
 
 export default function Login() {
   const router = useRouter();
@@ -20,13 +20,13 @@ export default function Login() {
   const [password, setPassword] = useState("");
   const [loading, setLoading] = useState(false);
   const [error, setError] = useState("");
-  const { content, loading: contentLoading } = useContent();
+  const { content, language, loading: contentLoading } = useContent();
 
   if (contentLoading || !content) {
     return null;
   }
 
-  const loginContent = content.loginpage;
+  const loginContent = content[language].loginpage;
 
   async function handleSubmit(event: FormEvent<HTMLFormElement>) {
     event.preventDefault();
@@ -42,7 +42,7 @@ export default function Login() {
 
       await refreshUser();
 
-      router.push(routes.profile);
+      router.push(routes.home);
     } catch (error) {
       console.error("Login failed:", error);
       if (error instanceof ApiError && error.statusCode === 429) {
@@ -62,7 +62,7 @@ export default function Login() {
   }
 
   function handleGoogleLoginSuccess() {
-    router.push(routes.profile);
+    router.push(routes.account);
   }
 
   return (

@@ -1,7 +1,6 @@
-# Job Matcher Frontend
+# THE SOURCE Frontend
 
-The frontend is a Next.js application for job discovery, authentication, CV
-upload, insights, and matched-job results.
+The frontend is a Next.js application for fragrance discovery, personalized exploration, ingredient research, and fragrance content delivery.
 
 ## Stack
 
@@ -12,7 +11,7 @@ upload, insights, and matched-job results.
 - pnpm
 - ESLint
 
-## Local setup
+## Local Setup
 
 Copy the example environment file:
 
@@ -26,11 +25,17 @@ In PowerShell, use:
 Copy-Item .env.example .env.local
 ```
 
-Set `NEXT_PUBLIC_JOB_MATCHER_BACKEND_API_URL` to the FastAPI URL. The example
-uses `http://127.0.0.1:8000` for local development. Use HTTPS for a deployed
-backend.
+Configure the backend API URL in `.env.local` according to the environment configuration used by the application.
 
-Install dependencies and run the development server:
+For local development, the backend typically runs at:
+
+```env
+NEXT_PUBLIC_BACKEND_API_URL=http://127.0.0.1:8000
+```
+
+Use HTTPS for deployed environments.
+
+Install dependencies and start the development server:
 
 ```bash
 pnpm install
@@ -52,37 +57,56 @@ pnpm start    # Serve a production build
 
 ```text
 src/
-├── api/          Typed backend calls and the shared API client
+├── api/          Typed backend calls and shared API client
 ├── app/          Next.js routes and layouts
-├── components/   Reusable UI
+├── components/   Reusable UI components
 ├── config/       Runtime configuration
-├── constants/    Shared user-facing messages
-├── env/          Development, test and production API URL selection
-├── lib/          Shared client utilities
+├── constants/    Shared application constants
+├── env/          Environment-specific configuration
+├── lib/          Shared utilities
 ├── types/        TypeScript contracts
 └── validations/  Client-side validation
 ```
 
-The `(pages)` directory under `src/app` is a Next.js route group and does not
-appear in URLs. Current routes include `/`, `/home`, `/jobs`, `/cv`,
-`/insights`, `/profile`, `/login`, `/register`, `/forgot-password`,
-`/reset-password`, and `/error`.
+The application uses Next.js App Router. Route groups organize pages without affecting their public URLs.
 
-## Backend API and authentication
+## Backend API and Authentication
 
-All backend requests should use the shared API client and typed functions in
-`src/api/`. The client sends cookies and attaches the CSRF header to
-state-changing requests. Keep frontend request types aligned with backend
-schemas.
+The frontend communicates with the FastAPI backend through the shared API client and typed API functions in `src/api/`.
 
-Email/password requests send credentials to the backend over the configured
-API connection. The browser's own developer tools can display those outgoing
-request bodies; this is expected. Production API traffic must use HTTPS.
-Never store passwords, access tokens, or secrets in browser storage or logs.
+The API client is responsible for:
+
+- Centralizing backend communication.
+- Including cookies in requests where required.
+- Attaching CSRF headers to state-changing requests.
+- Handling API responses and errors consistently.
+
+Keep frontend request and response types aligned with the backend Pydantic schemas.
+
+Authentication is handled by the backend. Never store passwords, access tokens, or sensitive credentials in browser storage or application logs.
+
+Production API communication must use HTTPS.
+
+## Content Management
+
+Contentful is used as the content management system for application content.
+
+The frontend consumes content through the backend API rather than accessing Contentful directly.
+
+This keeps Contentful credentials on the server and centralizes content retrieval and response formatting in the backend.
 
 ## Validation
 
-Run `pnpm lint` after frontend changes. Run `pnpm build` for changes affecting
-routes, rendering, or production compilation. There is no separate test script
-in `package.json`; use existing project tests when the change adds testable
-behavior.
+Run linting after frontend changes:
+
+```bash
+pnpm lint
+```
+
+Run a production build after changes affecting routes, rendering, configuration, or production compilation:
+
+```bash
+pnpm build
+```
+
+There is no separate test script unless one is explicitly configured in `package.json`.

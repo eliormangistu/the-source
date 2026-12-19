@@ -17,6 +17,9 @@ def validate_csrf_token(
 ) -> bool:
     csrf_cookie = request.cookies.get(CSRF_COOCKIE_NAME)
 
+    print("CSRF cookie exists:", bool(csrf_cookie))
+    print("CSRF header exists:", bool(csrf_header))
+
     if not csrf_cookie or not csrf_header:
         return False
 
@@ -24,6 +27,8 @@ def validate_csrf_token(
         csrf_cookie,
         csrf_header,
     )
+
+    print("CSRF match:", is_valid)
 
     return is_valid
 

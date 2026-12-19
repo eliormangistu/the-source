@@ -10,7 +10,7 @@ LOG_FILE = LOG_DIR / "app.log"
 
 
 def configure_logging() -> None:
-    logger = logging.getLogger("job-matcher")
+    logger = logging.getLogger("the-source")
 
     if logger.handlers:
         return
@@ -38,10 +38,11 @@ def configure_logging() -> None:
     logger.addHandler(file_handler)
     logger.addHandler(console_handler)
 
+
 class ServiceLogger:
     def __init__(self, service: str):
         self.service = service
-        self.logger = logging.getLogger("job-matcher")
+        self.logger = logging.getLogger("the-source")
 
     def info(
         self,

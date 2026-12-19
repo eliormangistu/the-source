@@ -17,12 +17,11 @@
   backdrop-filter: blur(18px);
 
   .desktop-nav {
-    margin-left: auto;
+    margin-inline-start: auto;
   }
 }
 
 .logo {
-  color: var(--color-orange);
   font-family: var(--font-display);
   font-size: 1.75rem;
   font-weight: 900;
@@ -50,7 +49,7 @@
 
     &:hover {
       color: var(--color-brown);
-      background: var(--color-ai-soft);
+      background: var(--color-sage-soft);
     }
   }
 }
@@ -69,7 +68,7 @@
   padding: var(--space-sm);
 
   color: var(--color-brown);
-  background: var(--color-ai-soft);
+  background: var(--color-sage-soft);
 
   border: var(--border-thin);
   border-radius: 50%;
@@ -82,7 +81,7 @@
     background 0.15s ease;
 
   &:hover {
-    background: var(--color-orange-soft);
+    background: var(--color-citrus-soft);
     transform: translateY(-0.1rem);
     box-shadow: var(--shadow-ai);
   }
@@ -102,7 +101,7 @@
 .user-dropdown {
   position: absolute;
   top: calc(100% + 0.75rem);
-  right: 0;
+  inset-inline-end: 0;
   z-index: 100;
 
   min-width: 14.375rem;
@@ -129,7 +128,7 @@
   overflow-wrap: anywhere;
 }
 
-.profile-link,
+.account-link,
 .logout-button {
   display: block;
 
@@ -159,7 +158,7 @@
 
   &:hover {
     color: var(--color-light-cream);
-    background: var(--color-dark-orange);
+    background: var(--color-citrus);
     transform: translateY(-0.1rem);
     box-shadow: var(--shadow-small);
   }
@@ -209,7 +208,7 @@
     transform 0.2s ease;
 
   &:hover {
-    background: var(--color-ai-soft);
+    background: var(--color-sage-soft);
     box-shadow: var(--shadow-ai);
     transform: translateY(-0.1rem);
   }
@@ -242,7 +241,7 @@
     padding: 0;
 
     color: var(--color-brown);
-    background: var(--color-ai-soft);
+    background: var(--color-sage-soft);
 
     border: var(--border-thin);
     border-radius: var(--radius-small);
@@ -261,7 +260,7 @@
 
     &:hover {
       color: var(--color-light-cream);
-      background: var(--color-dark-orange);
+      background: var(--color-citrus);
       transform: translateY(-0.1rem);
       box-shadow: var(--shadow-small);
     }
@@ -275,7 +274,7 @@
   .mobile-nav {
     position: absolute;
     top: calc(100% + 0.625rem);
-    right: 0.75rem;
+    inset-inline-end: .75rem;
     z-index: 200;
 
     display: flex;
@@ -304,7 +303,6 @@
     border: var(--border-thin);
     border-radius: var(--radius-small);
 
-    font-family: var(--font-display);
     font-weight: bold;
     text-decoration: none;
     text-transform: uppercase;
@@ -318,7 +316,7 @@
 
     &:hover {
       color: var(--color-light-cream);
-      background: var(--color-dark-orange);
+      background: var(--color-citrus);
       transform: translateY(-0.1rem);
       box-shadow: var(--shadow-small);
     }
@@ -349,7 +347,7 @@
     cursor: pointer;
 
     &:hover {
-      color: var(--color-orange);
+      color: var(--color-citrus);
     }
   }
 }

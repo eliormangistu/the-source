@@ -7,9 +7,7 @@ const publicRoutes = [
   routes.home,
   routes.login,
   routes.register,
-  routes.cv,
-  routes.profile,
-  routes.jobs,
+  routes.account,
   routes.error,
 ];
 

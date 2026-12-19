@@ -1,179 +1,320 @@
-# Job Matcher Backend
+# THE SOURCE — Backend
 
-The backend is a FastAPI service for job discovery, authentication, CV analysis,
-matching, and content delivery.
+The backend is a FastAPI application powering THE SOURCE, a fragrance discovery platform.
 
-## Stack
+It provides authentication, user management, content delivery, and integrations with external services. The architecture is designed as a modular foundation for future fragrance discovery, data processing, and AI-powered capabilities.
+
+## Tech Stack
 
 - Python 3.12+
-- FastAPI and Pydantic
-- SQLAlchemy and PostgreSQL
-- Redis for caching and rate limiting
-- Gemini for CV and job analysis
-- Pytest and Ruff
+- FastAPI
+- Pydantic 2
+- SQLAlchemy 2
+- Alembic
+- PostgreSQL 16
+- Redis 7
+- Google Gemini
+- Contentful
+- Cloudinary
+- Google OAuth
+- Resend
+- Have I Been Pwned API
+- Pytest
+- Ruff
 
-## Structure
+## Architecture
+
+```text
+Frontend
+   |
+   v
+FastAPI Application
+   |
+   +---- API Layer
+   |       |
+   |       +---- Dependencies
+   |       +---- Endpoints
+   |
+   +---- Services
+   |       |
+   |       +---- Business Logic
+   |       +---- AI Services
+   |       +---- Prompts
+   |
+   +---- Repositories
+   |       |
+   |       +---- Database Access
+   |
+   +---- Infrastructure
+   |       |
+   |       +---- PostgreSQL
+   |       +---- Redis
+   |
+   +---- External Integrations
+           |
+           +---- Contentful
+           +---- Google Gemini
+           +---- Google OAuth
+           +---- Cloudinary
+           +---- Resend
+           +---- Have I Been Pwned
+```
+
+## Project Structure
 
 ```text
 backend/
 ├── app/
-│   ├── api/endpoints/   HTTP routes and request handling
-│   ├── cache/           Redis-backed caches
-│   ├── core/            Settings, security, messages and exceptions
-│   ├── db/              SQLAlchemy engine and sessions
-│   ├── ingestion/       Airtable ingestion and job normalization
-│   ├── middleware/      Request logging, IDs and rate limiting
-│   ├── models/          SQLAlchemy models
-│   ├── repositories/    Database access
-│   ├── schemas/         Request and response schemas
-│   └── services/        Auth, CV, matching, insights and integrations
-├── alembic/             Database migration environment and revisions
-├── config/              dev, test and prod settings
-├── data/                Mock and local data
-├── scripts/             Data and maintenance scripts
-└── tests/               Pytest suite
+│   ├── api/
+│   │   ├── dependencies/
+│   │   └── endpoints/
+│   ├── cache/
+│   ├── constants/
+│   ├── core/
+│   │   └── security/
+│   ├── db/
+│   ├── ingestion/
+│   │   └── sources/
+│   ├── integrations/
+│   │   ├── cloudinary/
+│   │   ├── contentful/
+│   │   ├── gemini/
+│   │   ├── google/
+│   │   ├── haveibeenpwned/
+│   │   ├── redis/
+│   │   └── resend/
+│   ├── middleware/
+│   │   └── rate_limit/
+│   ├── models/
+│   ├── repositories/
+│   ├── schemas/
+│   │   ├── requests/
+│   │   └── responses/
+│   ├── services/
+│   │   ├── ai/
+│   │   └── prompts/
+│   ├── validations/
+│   └── workers/
+├── alembic/
+│   └── versions/
+├── config/
+├── data/
+│   ├── exports/
+│   └── mock/
+├── scripts/
+├── tests/
+├── requirements.txt
+└── requirements-dev.txt
 ```
 
-## Local setup
+## Getting Started
 
-From the repository root, copy and edit the example settings:
+### Prerequisites
 
-```bash
-cp backend/.env.example backend/.env
-```
+- Python 3.12+
+- Docker Desktop
+- Git
 
-In PowerShell, use:
+PostgreSQL 16 and Redis 7 are provided through Docker Compose.
+
+### Environment Configuration
+
+Create your local environment file:
 
 ```powershell
-Copy-Item backend\.env.example backend\.env
+Copy-Item .env.example .env
 ```
 
-Replace the Contentful and other integration placeholders with valid
-development credentials. The backend reads `backend/.env`, then optionally
-loads `backend/env/.env.<APP_ENV>` with override precedence. Never commit a
-real `.env` file or production credentials.
+Configure the required environment variables.
 
-Start local PostgreSQL and Redis from the repository root:
+Never commit credentials, API keys, tokens, or production secrets.
 
-```bash
-docker compose --env-file backend/.env up -d postgres redis
+### Start Infrastructure
+
+From the backend directory:
+
+```powershell
+docker compose up -d postgres redis
 ```
 
-Create a Python environment and install development dependencies:
+### Create Virtual Environment
 
-```bash
-cd backend
-python -m venv .venv
+```powershell
+py -3.12 -m venv .venv
+
+.\.venv\Scripts\Activate.ps1
 ```
 
-Activate the environment (`.\.venv\Scripts\Activate.ps1` in PowerShell or
-`source .venv/bin/activate` on macOS/Linux), then run:
+### Install Dependencies
 
-```bash
+```powershell
+python -m pip install --upgrade pip
+
 pip install -r requirements-dev.txt
+```
+
+### Database Migrations
+
+Apply existing migrations:
+
+```powershell
+alembic upgrade head
+```
+
+Generate a migration after modifying database models:
+
+```powershell
+alembic revision --autogenerate -m "describe schema changes"
+```
+
+Always review autogenerated migrations before applying them.
+
+### Run the Application
+
+```powershell
 uvicorn app.main:app --reload
 ```
 
-The API is served at `http://127.0.0.1:8000`; interactive documentation is at
-`/docs` and `/redoc`.
+The API will be available at:
+
+- API: http://127.0.0.1:8000
+- Swagger: http://127.0.0.1:8000/docs
+- ReDoc: http://127.0.0.1:8000/redoc
 
 ## Configuration
 
-`APP_ENV` selects `dev`, `test`, or `prod`. Application code should read
-configuration through `app.core.config`.
+Application configuration is centralized in:
 
-Important settings in `.env`:
-
-| Variable | Purpose |
-| --- | --- |
-| `DATABASE_URL` | SQLAlchemy PostgreSQL connection |
-| `POSTGRES_USER`, `POSTGRES_PASSWORD`, `POSTGRES_DB` | Local Compose database |
-| `REDIS_URL` | Redis connection for cache and rate limits |
-| `SPACE_ID`, `ACCESS_TOKEN` | Contentful client configuration |
-| `GEMINI_API_KEY` | Gemini-powered analysis |
-| `CLIENT_ID`, `CLIENT_SECRET` | Google authentication configuration |
-| `JWT_SECRET_KEY` | Signing key for access tokens; must be set in production |
-| `CORS_ORIGINS`, `FRONTEND_URL` | Browser and email-link configuration |
-| `RESEND_API_KEY` | Optional password-reset email delivery |
-
-The Contentful client is initialized while the application modules load, so
-valid Contentful configuration and network access may be required even when
-working on another API area. Do not use production credentials for local
-development or tests.
-
-## Hourly Airtable job sync
-
-The `Hourly Airtable jobs sync` GitHub Actions workflow runs the existing
-`scripts.sync_jobs` entrypoint at the start of every hour (UTC). It can also be
-started manually from the Actions tab. The job syncs Airtable jobs into
-PostgreSQL and refreshes CV matches; it does not run database migrations.
-
-Before enabling it, add these Actions secrets in the repository's
-**Settings > Secrets and variables > Actions**:
-
-| Secret | Value |
-| --- | --- |
-| `DATABASE_URL` | Render's external PostgreSQL connection URL |
-| `REDIS_URL` | Production Redis connection URL |
-| `GEMINI_API_KEY` | Gemini API key used to refresh CV matches |
-| `SYNC_JWT_SECRET_KEY` | A dedicated random value for the production-required `JWT_SECRET_KEY`; the sync does not sign JWTs |
-
-GitHub-hosted runners cannot resolve Render's internal database hostname.
-Use the external database URL and ensure the database's network access settings
-allow connections from GitHub-hosted runners. The workflow checks PostgreSQL
-reachability before starting the sync. Airtable data is read from the existing
-public shared view, so no Airtable API key is needed. Redis cache invalidation
-is best effort; a sync failure, including a failed CV match refresh, fails the
-Actions run.
-
-The production config reads `DATABASE_URL` from the process environment.
-`APP_ENV=prod` selects that config, but GitHub Actions does not inherit
-environment variables or secrets from Render; provide the external URL as the
-`DATABASE_URL` Actions secret.
-
-## API areas
-
-- `/jobs`: paginated job listings and job details.
-- `/auth`: Google login, email/password login and registration, logout, and
-  password reset.
-- `/users`: authenticated user data.
-- `/cv`: CV upload and candidate/match data.
-- `/insights`: public market insights and authenticated personal insights.
-- `/content`: Contentful-backed page content and its webhook.
-
-Responses follow the shared `BaseResponse` contract. Cookie-authenticated
-state-changing requests use the CSRF cookie/header pair. Authentication
-rate-limits fail closed when Redis is unavailable; the global limiter remains
-fail open so Redis outages do not block unrelated browsing.
-
-## Database changes
-
-Alembic revisions belong in `alembic/versions`. Inspect the current migration
-configuration and schema before changing models or applying a migration. Do not
-use local initialization or reset scripts against a shared or production
-database.
-
-## Tests and lint
-
-Run non-integration tests from `backend/`:
-
-```bash
-pytest -m "not integration"
+```text
+app/core/config.py
 ```
 
-Run integration tests separately only when the required services, network
-access, and credentials are available:
+Environment-specific settings are managed through environment variables.
 
-```bash
-pytest -m integration
+### Main Environment Variables
+
+| Variable | Description |
+|---|---|
+| `APP_ENV` | Application environment |
+| `APP_TITLE` | Application name |
+| `DATABASE_URL` | PostgreSQL connection string |
+| `REDIS_URL` | Redis connection string |
+| `GEMINI_API_KEY` | Google Gemini API key |
+| `SPACE_ID` | Contentful Space ID |
+| `ACCESS_TOKEN` | Contentful access token |
+| `CLIENT_ID` | Google OAuth client ID |
+| `CLIENT_SECRET` | Google OAuth client secret |
+| `CLOUDINARY_URL` | Cloudinary configuration |
+| `CLOUDINARY_PRESET` | Cloudinary upload preset |
+| `JWT_SECRET_KEY` | JWT signing secret |
+| `RESEND_API_KEY` | Resend API key |
+| `HIBP_URL` | Have I Been Pwned API endpoint |
+| `CORS_ORIGINS` | Allowed frontend origins |
+| `FRONTEND_URL` | Frontend application URL |
+
+Additional configuration variables may be required depending on the enabled features.
+
+## API Modules
+
+Current API capabilities include:
+
+- **Authentication** — User authentication and authorization.
+- **Users** — User management and account operations.
+- **Content** — Content delivery and Contentful integration.
+
+Additional modules will be introduced as fragrance discovery capabilities evolve.
+
+## Database
+
+PostgreSQL is the primary relational database.
+
+- SQLAlchemy handles database models and database operations.
+- Alembic manages schema migrations.
+- Repositories encapsulate database access.
+
+Redis provides caching and rate-limiting infrastructure.
+
+## External Integrations
+
+External services are isolated under:
+
+```text
+app/integrations/
 ```
 
-Lint Python code with:
+Each integration is responsible for communicating with its respective external service.
 
-```bash
+Business logic remains inside application services rather than integration clients.
+
+## AI Architecture
+
+AI-related application logic belongs under:
+
+```text
+app/services/ai/
+```
+
+Prompt definitions are maintained separately:
+
+```text
+app/services/prompts/
+```
+
+Google Gemini is the AI model provider.
+
+This separation allows future AI capabilities to evolve without coupling business logic to a specific model provider.
+
+## Development Guidelines
+
+The backend follows a modular architecture with clear separation of responsibilities.
+
+- **API Layer:** Handles HTTP requests, responses, and dependency injection.
+- **Services:** Implement business logic and coordinate application workflows.
+- **Repositories:** Handle database access and persistence.
+- **Integrations:** Encapsulate communication with external services.
+- **Schemas:** Define request and response contracts.
+- **Models:** Represent database entities.
+
+Endpoints should remain thin, with business logic delegated to services.
+
+## Testing and Code Quality
+
+Run the test suite:
+
+```powershell
+pytest
+```
+
+Run Ruff:
+
+```powershell
 ruff check app tests
 ```
 
-The test fixtures use an in-memory SQLite database for request tests. Some
-application imports initialize external clients; configure safe test
-credentials and avoid sending real CVs or secrets to external services.
+Check installed dependency consistency:
+
+```powershell
+pip check
+```
+
+## Security
+
+Security practices include:
+
+- Environment-based secret management.
+- Secure password hashing.
+- JWT-based authentication.
+- CSRF protection for cookie-authenticated requests.
+- API rate limiting.
+- Request validation.
+- Secure file upload validation.
+- Trusted proxy configuration.
+- HTTPS and HSTS support.
+- Password breach checking through Have I Been Pwned.
+
+Never expose internal credentials, API keys, or authentication tokens in API responses or logs.
+
+---
+
+**THE SOURCE**  
+*Discover the source of fragrance.*

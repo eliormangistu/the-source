@@ -5,8 +5,8 @@ from sqlalchemy.orm import Mapped, mapped_column, relationship
 from app.db.session import Base
 
 
-class PasswordResetToken(Base):
-    __tablename__ = "password_reset_tokens"
+class Password(Base):
+    __tablename__ = "passwords"
 
     id: Mapped[int] = mapped_column(
         primary_key=True,

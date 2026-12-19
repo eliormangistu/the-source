@@ -1,5 +1,4 @@
 class ErrorMessage:
-    JOB_NOT_FOUND = "Job not found"
     INVALID_REQUEST = "Invalid request data"
     TOO_MANY_REQUESTS = "Too many requests"
     INTERNAL_SERVER_ERROR = "An unexpected error occurred"
@@ -15,4 +14,6 @@ class ErrorMessage:
     GEMINI_REQUEST_FAILED = "Gemini request failed"
     ACCESS_TOKEN_EXPIRED = "Access token expired"
     HIBP_SERVICE_UNAVAILABLE = "HIBP service is unavailable"
-    COMPROMISED_PASSWORD = "This password has appeared in a data breach. Please choose another password."
+    COMPROMISED_PASSWORD = (
+        "This password has appeared in a data breach. Please choose another password."
+    )

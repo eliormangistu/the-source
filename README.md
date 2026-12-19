@@ -1,130 +1,177 @@
-# Job Matcher
+# THE SOURCE
 
-Job Matcher is a full-stack application that helps candidates find relevant
-technology roles by analyzing CVs and comparing candidate profiles with job
-requirements.
+THE SOURCE is a fragrance discovery and recommendation platform designed to help users explore fragrances through structured information, intelligent content processing, and personalized discovery experiences.
 
-## What it does
+## Project Overview
 
-- Ingests and normalizes job listings from Airtable.
-- Serves job search and detail APIs from FastAPI.
-- Accepts CV uploads, extracts candidate profiles with Gemini, and ranks jobs.
-- Supports Google sign-in and email/password authentication.
-- Uses PostgreSQL for application data and Redis for caching and rate limits.
+THE SOURCE aims to provide a structured fragrance knowledge platform, combining fragrance data, content management, and AI-powered capabilities.
 
 ## Architecture
 
 ```text
-Airtable ──> Backend ingestion ──> PostgreSQL ──> FastAPI ──> Next.js frontend
-                                                   ↕
-                                                 Redis
-
-Browser ──> CV API ──> CV analysis / matching services ──> ranked job matches
+Frontend
+   |
+   v
+FastAPI Backend
+   |
+   +---- PostgreSQL
+   |
+   +---- Redis
+   |
+   +---- Contentful
+   |
+   +---- Google Gemini
+   |
+   +---- Cloudinary
 ```
 
-## Repository layout
+## Technology Stack
+
+### Backend
+- Python 3.12
+- FastAPI
+- SQLAlchemy 2
+- Alembic
+- Pydantic 2
+- PostgreSQL 16
+- Redis 7
+
+### Integrations
+- Contentful
+- Google Gemini
+- Google Authentication
+- Cloudinary
+- Have I Been Pwned
+- Resend
+
+### Development
+- Docker
+- Docker Compose
+- Pytest
+- Ruff
+
+## Repository Structure
 
 ```text
-backend/     FastAPI API, services, ingestion, database models and tests
-frontend/    Next.js application
-docker-compose.yml   Local PostgreSQL and Redis services
-.cursor/     Project-level Cursor rules
+the-source/
+├── backend/
+│   ├── alembic/
+│   ├── app/
+│   │   ├── api/
+│   │   ├── cache/
+│   │   ├── constants/
+│   │   ├── core/
+│   │   ├── db/
+│   │   ├── ingestion/
+│   │   ├── integrations/
+│   │   ├── middleware/
+│   │   ├── models/
+│   │   ├── repositories/
+│   │   ├── schemas/
+│   │   ├── services/
+│   │   ├── validations/
+│   │   └── workers/
+│   ├── config/
+│   ├── data/
+│   ├── scripts/
+│   ├── tests/
+│   ├── requirements.txt
+│   └── requirements-dev.txt
+├── docker-compose.yml
+└── README.md
 ```
 
-## Local development
-
-### Prerequisites
+## Prerequisites
 
 - Python 3.12+
-- Node.js and pnpm (the package manager version is declared in
-  `frontend/package.json`)
 - Docker Desktop
+- PostgreSQL 16
+- Redis 7
 
-### Configure and start the backend
+## Environment Configuration
 
-Copy the example configuration, then replace the integration placeholders with
-valid credentials:
-
-```bash
-cp backend/.env.example backend/.env
-```
-
-In PowerShell, use:
+Create a local environment file based on the example:
 
 ```powershell
 Copy-Item backend\.env.example backend\.env
 ```
 
-Start PostgreSQL and Redis from the repository root:
+Configure the required environment variables and integration credentials.
 
-```bash
+Never commit real credentials or secrets.
+
+## Local Development
+
+### 1. Start Infrastructure
+
+From the repository root:
+
+```powershell
 docker compose --env-file backend/.env up -d postgres redis
 ```
 
-Install the backend dependencies and start the API:
+### 2. Create Python Virtual Environment
 
-```bash
+```powershell
 cd backend
-python -m venv .venv
+
+py -3.12 -m venv .venv
+
+.\.venv\Scripts\Activate.ps1
 ```
 
-Activate the environment (`.\.venv\Scripts\Activate.ps1` in PowerShell or
-`source .venv/bin/activate` on macOS/Linux), then run:
+### 3. Install Dependencies
 
-```bash
+```powershell
+python -m pip install --upgrade pip
+
 pip install -r requirements-dev.txt
+```
+
+### 4. Run Database Migrations
+
+```powershell
+alembic upgrade head
+```
+
+### 5. Start Backend
+
+```powershell
 uvicorn app.main:app --reload
 ```
 
-The API and interactive docs are available at `http://127.0.0.1:8000` and
-`http://127.0.0.1:8000/docs`.
+API:
 
-### Configure and start the frontend
+http://127.0.0.1:8000
 
-In another terminal:
+Interactive API documentation:
 
-```bash
-cp frontend/.env.example frontend/.env.local
-```
-
-In PowerShell, create the frontend environment file with:
-
-```powershell
-Copy-Item frontend\.env.example frontend\.env.local
-```
-
-Then start the frontend:
-
-```bash
-cd frontend
-pnpm install
-pnpm dev
-```
-
-The app is available at `http://localhost:3000`. Set
-`NEXT_PUBLIC_JOB_MATCHER_BACKEND_API_URL` to the backend URL when using a
-different local or deployed API. Production API URLs must use HTTPS.
+http://127.0.0.1:8000/docs
 
 ## Validation
 
-Run backend tests and lint from `backend/`:
+Run tests:
 
-```bash
-pytest -m "not integration"
+```powershell
+pytest
+```
+
+Run lint:
+
+```powershell
 ruff check app tests
 ```
 
-Run frontend validation from `frontend/`:
+Check dependency consistency:
 
-```bash
-pnpm lint
-pnpm build
+```powershell
+pip check
 ```
 
-Tests that use external integrations require the relevant services and
-credentials. Keep real secrets in local environment files; never commit them.
+## Security
 
-## More information
-
-- [Backend setup and development](backend/README.md)
-- [Frontend setup and development](frontend/README.md)
+- Keep secrets in environment variables.
+- Never commit `.env` files.
+- Use secure authentication and password hashing.
+- Validate external inputs.
+- Keep production credentials separate from development credentials.

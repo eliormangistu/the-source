@@ -1,12 +1,8 @@
 import { RefObject } from "react";
+import { HeaderContent } from "./content";
 
 export interface DesktopNavProps {
-  header: {
-    home: string;
-    jobs: string;
-    cvMatcher: string;
-    insights: string;
-  };
+  header: HeaderContent
   isUserMenuOpen: boolean;
   setIsUserMenuOpen: (value: boolean) => void;
   isAuthenticated: boolean;
@@ -19,12 +15,7 @@ export interface DesktopNavProps {
 }
 
 export interface MobileNavProps {
-  header: {
-    home: string;
-    jobs: string;
-    cvMatcher: string;
-    insights: string;
-  };
+  header: HeaderContent
   isOpen: boolean;
   setIsOpen: (value: boolean) => void;
   isAuthenticated: boolean;

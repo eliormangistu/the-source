@@ -7,10 +7,10 @@ export function getCurrentUser(): Promise<BaseResponse<UserData>> {
   return apiClient<BaseResponse<UserData>>("/users/get_user");
 }
 
-export function updateUserProfile(
+export function updateUseraccount(
   formData: FormData,
 ): Promise<BaseResponse<UserData>> {
-  return apiClient<BaseResponse<UserData>>("/users/update_user_profile", {
+  return apiClient<BaseResponse<UserData>>("/users/update_user_account", {
     method: "PATCH",
     body: formData,
   });

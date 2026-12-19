@@ -7,7 +7,7 @@ import { requestPasswordReset } from "@/api/auth";
 import { routes } from "@/routes/routes";
 import { ErrorMessage } from "@/constants/messages";
 import { ApiError } from "@/lib/api-error";
-import { Button, Card, Input } from "@/features/ui";
+import { Button, Card, Input } from "@/components/ui";
 
 export default function ForgotPassword() {
   const [email, setEmail] = useState("");

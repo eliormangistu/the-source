@@ -3,7 +3,7 @@ from fastapi import UploadFile
 from cloudinary import uploader
 from urllib.parse import urlparse, unquote
 from app.core.config import (
-    CLOUDINARY_AVATAR_UPLOAD_PRESET,
+    CLOUDINARY_THE_SOURCE_PRESET,
     CLOUDINARY_AVATAR_FOLDER,
 )
 from app.integrations.cloudinary.client import (
@@ -21,14 +21,14 @@ def upload_avatar(file: UploadFile) -> dict:
         action="upload_avatar",
     )
 
-    if not CLOUDINARY_AVATAR_UPLOAD_PRESET:
+    if not CLOUDINARY_THE_SOURCE_PRESET:
         raise RuntimeError("Cloudinary avatar upload preset is not configured")
 
     get_cloudinary()
 
     result = uploader.upload(
         file.file,
-        upload_preset=CLOUDINARY_AVATAR_UPLOAD_PRESET,
+        upload_preset=CLOUDINARY_THE_SOURCE_PRESET,
         resource_type="image",
         transformation=[
             {

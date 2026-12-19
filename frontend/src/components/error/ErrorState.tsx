@@ -1,6 +1,6 @@
 import { ErrorStateProps } from "@/types/base";
 import { CommonMessage } from "@/constants/messages";
-import { Button, Card } from "@/features/ui";
+import { Button, Card } from "@/components/ui";
 
 import "@/styles/components/error/_error-state.scss";
 

@@ -14,7 +14,7 @@ from app.db.session import get_db
 from app.schemas.responses.base import BaseResponse
 from app.services.user import (
     get_current_user,
-    update_user_profile as update,
+    update_user_account as update,
     remove_user_avatar,
 )
 from app.core import StatusCode, SuccessMessage
@@ -69,10 +69,10 @@ def get_user(
 
 
 @router.patch(
-    "/update_user_profile",
+    "/update_user_account",
     response_model=BaseResponse[UserData],
 )
-async def update_user_profile(
+async def update_user_account(
     name: str | None = Form(default=None),
     avatar: UploadFile | None = File(default=None),
     user=Depends(verify_access_token),
@@ -110,7 +110,7 @@ async def update_user_profile(
     return BaseResponse[UserData](
         True,
         StatusCode.OK,
-        "Profile updated successfully",
+        "account updated successfully",
         UserData(
             user=UserResponse.model_validate(
                 updated_user,

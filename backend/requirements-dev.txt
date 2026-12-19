@@ -1,8 +1,10 @@
 -r requirements.txt
 
-pip-audit==2.10.1
+# Testing
 pytest==9.1.1
+
+# Code quality
 ruff==0.17.6
 
-filelock==4.3.0
-pip==26.2.2
+# Security auditing
+pip-audit==2.10.1

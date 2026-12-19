@@ -1,0 +1,227 @@
+@use "../../abstracts/mixins" as *;
+
+.account-details-overlay {
+  position: fixed;
+  inset: 0;
+  z-index: 1000;
+
+  display: flex;
+  align-items: center;
+  justify-content: center;
+
+  padding: var(--space-lg);
+
+  background: rgba(48, 37, 34, 0.46);
+  backdrop-filter: blur(10px);
+}
+
+.account-details-dialog {
+  position: relative;
+
+  width: min(32rem, 100%);
+  max-height: 90vh;
+  overflow-y: auto;
+
+  padding: var(--space-xl);
+
+  background: var(--color-surface);
+  border: var(--border-thin);
+  border-radius: var(--radius-large);
+  box-shadow: var(--shadow-retro);
+  backdrop-filter: blur(18px);
+
+  h2 {
+    margin: 0 2rem var(--space-xl) 0;
+
+    font-family: var(--font-display);
+    font-size: 1.75rem;
+    font-weight: 900;
+
+    text-transform: uppercase;
+  }
+}
+
+.account-details-close {
+  position: absolute;
+  top: var(--space-md);
+  right: var(--space-md);
+
+  width: 2rem;
+  height: 2rem;
+
+  color: var(--color-brown);
+  background: linear-gradient(145deg, var(--color-citrus), var(--color-citrus));
+
+  font-size: 1.5rem;
+  font-weight: 900;
+  line-height: 1;
+
+  &:hover {
+    color: var(--color-on-accent);
+    background: var(--color-citrus);
+  }
+
+}
+
+.account-details-form {
+  display: flex;
+  flex-direction: column;
+  gap: var(--space-xl);
+}
+
+.account-details-avatar {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: var(--space-md);
+  padding-bottom: var(--space-lg);
+  border-bottom: 0.125rem solid var(--color-brown);
+
+  p {
+    margin: 0;
+    color: var(--color-sage);
+    font-size: 0.8rem;
+  }
+}
+
+.account-avatar-wrapper {
+  position: relative;
+  width: 8rem;
+  height: 8rem;
+}
+
+.account-avatar {
+  width: 100%;
+  height: 100%;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  overflow: hidden;
+  padding: 0;
+  background: var(--color-citrus);
+  border: var(--border-thick);
+  border-radius: 50%;
+  cursor: pointer;
+}
+
+.account-avatar-placeholder {
+  color: var(--color-brown);
+  font-size: 2rem;
+  font-weight: 900;
+}
+
+.account-avatar-remove-button {
+  position: absolute;
+  top: -0.4rem;
+  right: -0.4rem;
+  width: 2rem;
+  height: 2rem;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  color: var(--color-on-accent);
+  background: var(--color-citrus);
+  border: var(--border-thick);
+  border-radius: 50%;
+  cursor: pointer;
+
+  &:hover {
+    background: var(--color-citrus);
+  }
+}
+
+.account-avatar-input {
+  display: none;
+}
+
+.account-details-label {
+  display: flex;
+  flex-direction: column;
+  gap: var(--space-sm);
+
+  color: var(--color-sage);
+
+  font-family: var(--font-display);
+  font-size: 0.875rem;
+  font-weight: 900;
+
+  text-transform: uppercase;
+
+}
+
+.account-details-error {
+  margin: 0;
+
+  color: var(--color-citrus);
+
+  font-size: 0.875rem;
+  font-weight: 700;
+}
+
+.account-details-actions {
+  display: flex;
+  justify-content: flex-end;
+  gap: var(--space-md);
+
+  margin-top: var(--space-xl);
+
+  button {
+    padding: 0.625rem 1rem;
+
+    font-weight: 900;
+
+    box-shadow: var(--shadow-small);
+
+    transition:
+      transform 0.15s ease,
+      box-shadow 0.15s ease,
+      background 0.15s ease;
+
+    &:active:not(:disabled) {
+      transform: translate(0.1875rem, 0.1875rem);
+      box-shadow: none;
+    }
+
+    &:disabled {
+      opacity: 0.6;
+      cursor: not-allowed;
+    }
+  }
+}
+
+.account-details-cancel {
+  color: var(--color-brown);
+  background: var(--color-cream);
+
+  &:hover:not(:disabled) {
+    background: var(--color-citrus);
+  }
+}
+
+.account-details-save {
+  color: var(--color-on-accent);
+  background: var(--color-citrus);
+
+  &:hover:not(:disabled) {
+    background: var(--color-citrus);
+  }
+}
+
+@include respond-to(mobile) {
+  .account-details-dialog {
+    padding: var(--space-lg);
+  }
+
+  .account-details-avatar {
+    align-items: flex-start;
+    flex-direction: column;
+  }
+
+  .account-details-actions {
+    flex-direction: column-reverse;
+
+    button {
+      width: 100%;
+    }
+  }
+}

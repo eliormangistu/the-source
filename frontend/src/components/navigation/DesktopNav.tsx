@@ -7,7 +7,7 @@ import userIcon from "@/assets/images/red-yellow-flower.png";
 import { routes } from "@/routes/routes";
 
 import { DesktopNavProps } from "@/types/navbar";
-import { Button } from "@/features/ui";
+import { Button } from "@/components/ui";
 
 export default function DesktopNav({
   header,
@@ -23,21 +23,23 @@ export default function DesktopNav({
     <nav className="main-nav desktop-nav" aria-label="Main navigation">
       <Link href={routes.home}>{header.home}</Link>
 
-      <Link href={routes.jobs}>{header.jobs}</Link>
+      <Link href={routes.discover}>{header.discover}</Link>
 
-      <Link href={routes.cv}>{header.cvMatcher}</Link>
+      <Link href={routes.create}>{header.create}</Link>
 
-      <Link href={routes.insights}>{header.insights}</Link>
+      <Link href={routes.journal}>{header.journal}</Link>
+
+      <Link href={routes.shop}>{header.shop}</Link>
 
       <div className="user-menu" ref={userMenuRef}>
         <Button
           type="button"
           className="user-icon-button"
           onClick={() => setIsUserMenuOpen(!isUserMenuOpen)}
-          aria-label="Open user menu"
+          aria-label={header.account}
           aria-expanded={isUserMenuOpen}
         >
-          <Image src={userIcon} alt="User" width={24} height={24} />
+          ☰
         </Button>
 
         {isUserMenuOpen && (
@@ -47,11 +49,11 @@ export default function DesktopNav({
                 <div className="user-email">{user?.email}</div>
 
                 <Link
-                  href={routes.profile}
-                  className="profile-link"
+                  href={routes.account}
+                  className="account-link"
                   onClick={() => setIsUserMenuOpen(false)}
                 >
-                  Profile
+                  {header.account}
                 </Link>
 
                 <Button
@@ -59,7 +61,7 @@ export default function DesktopNav({
                   className="logout-button"
                   onClick={onLogout}
                 >
-                  Logout
+                  {header.logout}
                 </Button>
               </>
             ) : (
@@ -68,7 +70,7 @@ export default function DesktopNav({
                 className="user-login"
                 onClick={() => setIsUserMenuOpen(false)}
               >
-                Log in
+                {header.login}
               </Link>
             )}
           </div>

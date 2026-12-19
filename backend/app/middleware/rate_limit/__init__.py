@@ -1,4 +1,4 @@
-from .limiter import (
+from .ratelimit import (
     is_ai_action_allowed,
     is_allowed,
     is_auth_action_allowed,

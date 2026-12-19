@@ -35,11 +35,6 @@ class InvalidFileException(AppException):
     default_message = ErrorMessage.INVALID_FILE
 
 
-class JobNotFoundException(AppException):
-    status_code = StatusCode.NOT_FOUND
-    default_message = ErrorMessage.JOB_NOT_FOUND
-
-
 class ExternalServiceException(AppException):
     status_code = StatusCode.BAD_GATEWAY
 
@@ -65,6 +60,7 @@ class CloudinaryException(ExternalServiceException):
 class HIBPUnavailableException(ExternalServiceException):
     default_message = ErrorMessage.HIBP_SERVICE_UNAVAILABLE
 
+
 class CompromisedPasswordException(AppException):
     status_code = StatusCode.BAD_REQUEST
-    default_message = ErrorMessage.COMPROMISED_PASSWORD 
+    default_message = ErrorMessage.COMPROMISED_PASSWORD

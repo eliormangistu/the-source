@@ -43,7 +43,7 @@
     background-color 0.2s ease;
 
   &:focus {
-    border-color: var(--color-ai);
+    border-color: var(--color-sage);
     box-shadow: 0 0 0 0.22rem rgba(92, 159, 150, 0.18);
   }
 
@@ -73,7 +73,7 @@
     background-color 0.2s ease;
 
   &:focus-visible {
-    outline-color: var(--color-ai);
+    outline-color: var(--color-sage);
   }
 }
 
@@ -84,7 +84,7 @@
   padding: 0.75rem;
 
   color: var(--color-light-cream);
-  background: linear-gradient(125deg, var(--color-dark-orange), var(--color-orange));
+  background: linear-gradient(125deg, var(--color-citrus), var(--color-citrus));
 
   font-size: 1.125rem;
 

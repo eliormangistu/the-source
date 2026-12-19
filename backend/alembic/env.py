@@ -7,20 +7,15 @@ from alembic import context
 from app.core.config import DATABASE_URL
 from app.db.session import Base
 from app.models import (
-    Job,
     User,
-    CV,
-    CVMatch,
-    UserAuth,
-    PasswordResetToken,
+    Auth,
+    Password,
 )
 
 config = context.config
 
-config.set_main_option(
-    "sqlalchemy.url",
-    DATABASE_URL,
-)
+
+config.set_main_option("sqlalchemy.url", DATABASE_URL.replace("%", "%%"))
 
 if config.config_file_name is not None:
     fileConfig(config.config_file_name)

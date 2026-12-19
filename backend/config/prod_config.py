@@ -1,6 +1,6 @@
 import os
 
-#MAIN
+# MAIN
 APP_TITLE = os.getenv("APP_TITLE", "JOB MATCHER")
 
 # DATABASE
@@ -88,7 +88,8 @@ AIRTABLE_VIEW_URL = (
 
 # CONTENT
 SPACE_ID = os.getenv("SPACE_ID", "")
-ENTRY_ID = os.getenv("ENTRY_ID", "")
+HE_ENTRY_ID = os.getenv("HE_ENTRY_ID", "")
+EN_ENTRY_ID = os.getenv("EN_ENTRY_ID", "")
 ACCESS_TOKEN = os.getenv("ACCESS_TOKEN", "")
 
 # CONTENT CACHE
@@ -104,7 +105,7 @@ JWT_ALGORITHM = os.getenv("JWT_ALGORITHM", "HS256")
 JWT_EXPIRE_MINUTES = int(os.getenv("JWT_EXPIRE_MINUTES", "60"))
 JWT_ISSUER = os.getenv(
     "JWT_ISSUER",
-    "job-matcher",
+    "the-source",
 )
 
 # COOCKIES
@@ -116,28 +117,6 @@ COOKIE_MAX_AGE = int(
         "3600",
     )
 )
-
-# FILE
-MAX_CV_FILE_SIZE = int(os.getenv("MAX_CV_FILE_SIZE", str(5 * 1024 * 1024)))
-
-ALLOWED_CV_EXTENSIONS = {
-    extension.strip().lower()
-    for extension in os.getenv(
-        "ALLOWED_CV_EXTENSIONS",
-        ".pdf",
-    ).split(",")
-    if extension.strip()
-}
-
-ALLOWED_CV_CONTENT_TYPES = {
-    content_type.strip().lower()
-    for content_type in os.getenv(
-        "ALLOWED_CV_CONTENT_TYPES",
-        "application/pdf",
-    ).split(",")
-    if content_type.strip()
-}
-
 
 # HTTPS
 HSTS_ENABLED = (
@@ -181,15 +160,15 @@ RESEND_FROM_EMAIL = os.getenv(
 # FRONTEND
 FRONTEND_URL = os.getenv(
     "FRONTEND_URL",
-    "https://job-matcher-tau.vercel.app",
+    "https://the-source-tau.vercel.app",
 )
 
 # CLOUDINARY_URL
 CLOUDINARY_URL = os.getenv("CLOUDINARY_URL")
-CLOUDINARY_AVATAR_UPLOAD_PRESET = os.getenv("CLOUDINARY_AVATAR_UPLOAD_PRESET")
+CLOUDINARY_THE_SOURCE_PRESET = os.getenv("CLOUDINARY_THE_SOURCE_PRESET")
 CLOUDINARY_AVATAR_FOLDER = os.getenv(
     "CLOUDINARY_AVATAR_FOLDER",
-    "job-matcher/avatars",
+    "the-source/avatars",
 )
 
 # AVATAR
@@ -209,5 +188,5 @@ ALLOWED_AVATAR_CONTENT_TYPES = {
     "image/webp",
 }
 
-#HIBP
-HIBP_URL=os.getenv("HIBP_URL","https://api.pwnedpasswords.com/range/")
+# HIBP
+HIBP_URL = os.getenv("HIBP_URL", "https://api.pwnedpasswords.com/range/")

@@ -1,0 +1,34 @@
+.section {
+    width: 100%;
+    position: relative;
+
+    &--default {
+        max-width: 1200px;
+        margin-inline: auto;
+    }
+
+    &--wide {
+        max-width: 1440px;
+        margin-inline: auto;
+    }
+
+    &--full {
+        max-width: none;
+    }
+
+    &--spacing-none {
+        padding-block: 0;
+    }
+
+    &--spacing-small {
+        padding-block: 2rem;
+    }
+
+    &--spacing-medium {
+        padding-block: 4rem;
+    }
+
+    &--spacing-large {
+        padding-block: 6rem;
+    }
+}

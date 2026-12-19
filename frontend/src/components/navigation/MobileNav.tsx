@@ -5,7 +5,7 @@ import Link from "next/link";
 import { routes } from "@/routes/routes";
 
 import { MobileNavProps } from "@/types/navbar";
-import { Button } from "@/features/ui";
+import { Button } from "@/components/ui";
 
 export default function MobileNav({
   header,
@@ -40,37 +40,45 @@ export default function MobileNav({
             </Link>
 
             <Link
-              href={routes.jobs}
+              href={routes.discover}
               className="mobile-nav-button"
               onClick={() => setIsOpen(false)}
             >
-              {header.jobs}
+              {header.discover}
             </Link>
 
             <Link
-              href={routes.cv}
+              href={routes.create}
               className="mobile-nav-button"
               onClick={() => setIsOpen(false)}
             >
-              {header.cvMatcher}
+              {header.create}
             </Link>
 
             <Link
-              href={routes.insights}
+              href={routes.journal}
               className="mobile-nav-button"
               onClick={() => setIsOpen(false)}
             >
-              {header.insights}
+              {header.journal}
+            </Link>
+
+            <Link
+              href={routes.shop}
+              className="mobile-nav-button"
+              onClick={() => setIsOpen(false)}
+            >
+              {header.shop}
             </Link>
 
             {!authLoading && isAuthenticated ? (
               <>
                 <Link
-                  href={routes.profile}
+                  href={routes.account}
                   className="mobile-nav-link"
                   onClick={() => setIsOpen(false)}
                 >
-                  Profile
+                  {header.account}
                 </Link>
 
                 <Button
@@ -78,7 +86,7 @@ export default function MobileNav({
                   className="mobile-nav-link"
                   onClick={onLogout}
                 >
-                  Logout
+                  {header.logout}
                 </Button>
               </>
             ) : (
@@ -87,7 +95,7 @@ export default function MobileNav({
                 className="mobile-nav-link"
                 onClick={() => setIsOpen(false)}
               >
-                Log in
+                {header.login}
               </Link>
             )}
           </nav>

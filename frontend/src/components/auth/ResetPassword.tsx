@@ -8,7 +8,7 @@ import { resetPassword } from "@/api/auth";
 import { routes } from "@/routes/routes";
 import { ErrorMessage } from "@/constants/messages";
 import { ApiError } from "@/lib/api-error";
-import { Button, Card, Input } from "@/features/ui";
+import { Button, Card, Input } from "@/components/ui";
 import { MAX_PASSWORD_LENGTH, MIN_PASSWORD_LENGTH } from "@/constants/password";
 import { isPasswordValid } from "@/validations/password";
 import PasswordRequirements from "@/components/auth/PasswordRequirements";

@@ -21,14 +21,12 @@
     margin: 0;
 
     color: var(--color-brown);
-    background: linear-gradient(
-      110deg,
-      var(--color-brown) 0%,
-      var(--color-dark-orange) 62%,
-      var(--color-ai) 100%
-    );
+    background: linear-gradient(110deg,
+        var(--color-brown) 0%,
+        var(--color-citrus) 62%,
+        var(--color-sage) 100%);
     background-clip: text;
-    -webkit-text-fill-color: transparent;
+    //-webkit-text-fill-color: transparent;
 
     font-size: clamp(3rem, 8vw, 6.5rem);
     font-weight: 900;
@@ -43,7 +41,7 @@
     margin: var(--space-md) auto var(--space-xl);
     max-width: 48rem;
 
-    color: var(--color-olive);
+    color: var(--color-sage);
     font-size: clamp(1.25rem, 2.7vw, 1.8rem);
     font-weight: 700;
   }

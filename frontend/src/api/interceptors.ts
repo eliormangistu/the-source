@@ -14,10 +14,17 @@ export function requestInterceptor(
     .find((cookie) => cookie.startsWith("csrf_token="))
     ?.split("=")[1];
 
+  console.log("API endpoint:", endpoint);
+  console.log("API method:", method);
+  console.log("CSRF token found:", Boolean(csrfToken));
+
   if (["POST", "PUT", "PATCH", "DELETE"].includes(method)) {
     if (csrfToken) {
       headers.set("X-CSRF-Token", decodeURIComponent(csrfToken));
     }
+
+    console.log("CSRF header added:", headers.has("X-CSRF-Token"));
+
   }
 
   return {

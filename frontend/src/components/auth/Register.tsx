@@ -15,7 +15,7 @@ import GoogleLoginButton from "@/components/auth/GoogleLoginButton";
 import { useAuth } from "@/context/AuthContext";
 
 import { useContent } from "@/hooks/content";
-import { Button, Card, Input } from "@/features/ui";
+import { Button, Card, Input } from "@/components/ui";
 
 import PasswordRequirements from "@/components/auth/PasswordRequirements";
 import { MAX_PASSWORD_LENGTH, MIN_PASSWORD_LENGTH } from "@/constants/password";
@@ -26,7 +26,7 @@ export default function Register() {
 
   const { refreshUser } = useAuth();
 
-  const { content, loading: contentLoading } = useContent();
+  const { content, language, loading: contentLoading } = useContent();
 
   const [name, setName] = useState("");
   const [email, setEmail] = useState("");
@@ -38,7 +38,7 @@ export default function Register() {
     return null;
   }
 
-  const registerContent = content.registerpage;
+  const registerContent = content[language].registerpage;
   const passwordValid = isPasswordValid(password);
 
   async function handleSubmit(event: FormEvent<HTMLFormElement>) {
@@ -60,7 +60,7 @@ export default function Register() {
 
       await refreshUser();
 
-      router.push(routes.profile);
+      router.push(routes.account);
     } catch (error) {
       console.error("Registration failed:", error);
 
@@ -71,7 +71,7 @@ export default function Register() {
   }
 
   function handleGoogleLoginSuccess() {
-    router.push(routes.profile);
+    router.push(routes.account);
   }
 
   return (
