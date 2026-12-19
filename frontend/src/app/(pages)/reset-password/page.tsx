@@ -1,7 +1,7 @@
 import { Suspense } from "react";
 
 import "@/styles/pages/_register.scss";
-import ResetPassword from "@/components/auth/ResetPassword";
+import { ResetPassword } from "@/features/auth";
 
 export default function ResetPasswordPage() {
   return (

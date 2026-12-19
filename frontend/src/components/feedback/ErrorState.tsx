@@ -1,0 +1,28 @@
+import { ErrorStateProps } from "@/lib/api/types";
+import { CommonMessage } from "@/lib/messages";
+import { Button, Card } from "@/components/ui";
+
+import "@/styles/components/error/_error-state.scss";
+
+export default function ErrorState({
+  title,
+  message,
+  retryLabel = CommonMessage.TRY_AGAIN,
+  onRetry,
+}: ErrorStateProps) {
+  return (
+    <main className="error-page" aria-labelledby="error-title">
+      <Card className="error-page-card ui-card--square">
+        <h1 id="error-title">{title}</h1>
+
+        <p>{message}</p>
+
+        {onRetry && (
+          <Button type="button" variant="primary" onClick={onRetry}>
+            {retryLabel}
+          </Button>
+        )}
+      </Card>
+    </main>
+  );
+}

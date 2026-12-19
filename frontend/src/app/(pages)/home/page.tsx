@@ -2,7 +2,7 @@
 
 import "@/styles/pages/_home.scss";
 
-import { useContent } from "@/hooks/content";
+import { useContent } from "@/features/content";
 
 export default function HomePage() {
   // const { content, language, loading } = useContent();

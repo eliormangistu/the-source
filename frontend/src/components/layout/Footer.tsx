@@ -2,7 +2,7 @@
 
 import Image from "next/image";
 
-import { useContent } from "@/hooks/content";
+import { useContent } from "@/features/content";
 
 import "@/styles/layout/_footer.scss";
 

@@ -2,9 +2,9 @@
 
 import { useEffect } from "react";
 
-import { handleEscape } from "@/utils/accessibility";
+import { handleEscape } from "@/lib/accessibility";
 
-import { ModalProps } from "@/types/modal";
+import { ModalProps } from "@/components/ui/modal-types";
 import Button from "./Button";
 import Card from "./Card";
 

@@ -1,8 +1,8 @@
 "use client";
 
-import ErrorState from "@/components/error/ErrorState";
+import ErrorState from "@/components/feedback/ErrorState";
 
-import { useContent } from "@/hooks/content";
+import { useContent } from "@/features/content";
 
 export default function ErrorPage() {
   const { content, language, loading } = useContent();
