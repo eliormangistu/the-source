@@ -1,0 +1,29 @@
+.ui-input {
+  width: 100%;
+  padding: 0.6875rem 0.75rem;
+
+  color: var(--color-brown);
+  background: var(--color-surface-solid);
+
+  border: var(--border-thin);
+  border-radius: var(--radius-small);
+
+  font-family: var(--font-body);
+  font-size: 1rem;
+  font-weight: 400;
+  outline: none;
+  transition:
+    border-color 0.2s ease,
+    box-shadow 0.2s ease,
+    background-color 0.2s ease;
+
+  &:focus {
+    border-color: var(--color-sage);
+    box-shadow: 0 0 0 0.22rem rgba(92, 159, 150, 0.18);
+  }
+
+  &:disabled {
+    opacity: 0.6;
+    cursor: not-allowed;
+  }
+}

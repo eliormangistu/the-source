@@ -32,7 +32,7 @@ features/    auth, user, account, content  (each exposes index.ts)
 components/  ui/ (design system), layout/, feedback/   (shared, feature-agnostic)
 lib/         api client, routes, messages, accessibility helpers, generated schema
 config/      single runtime config (NEXT_PUBLIC_* only, no secrets)
-styles/      abstracts + base + partials
+styles/      shared tokens, reset, typography (component styles are *.module.scss next to each component)
 ```
 
 Rules enforced by ESLint:

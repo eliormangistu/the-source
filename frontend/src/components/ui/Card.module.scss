@@ -1,0 +1,17 @@
+.ui-card {
+  color: var(--color-brown);
+  background: var(--color-surface);
+  border: var(--border-thin);
+  border-radius: var(--radius-large);
+  box-shadow: var(--shadow-small);
+  backdrop-filter: blur(18px);
+}
+
+.ui-card--square {
+  border-radius: 0;
+}
+
+.ui-card--retro {
+  box-shadow: var(--shadow-retro);
+  border-color: rgba(217, 105, 63, 0.2);
+}

@@ -1,4 +1,3 @@
-import "@/styles/pages/_account.scss";
 import { Account } from "@/features/account";
 import { ProtectedRoute } from "@/features/auth";
 

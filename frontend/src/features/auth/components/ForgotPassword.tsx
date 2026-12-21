@@ -9,6 +9,8 @@ import { ErrorMessage } from "@/lib/messages";
 import { ApiError } from "@/lib/api/error";
 import { Button, Card, Input } from "@/components/ui";
 
+import loginStyles from "./Login.module.scss";
+
 export default function ForgotPassword() {
   const [email, setEmail] = useState("");
   const [loading, setLoading] = useState(false);
@@ -39,15 +41,15 @@ export default function ForgotPassword() {
   }
 
   return (
-    <main className="login-page">
-      <Card as="section" className="login-card" variant="retro">
+    <main className={loginStyles["login-page"]}>
+      <Card as="section" className={loginStyles["login-card"]} variant="retro">
         <h1>Forgot Password?</h1>
 
         {success ? (
           <>
             <p>{successMessage}</p>
 
-            <Link href={routes.login} className="register-link">
+            <Link href={routes.login} className={loginStyles["register-link"]}>
               Back to login
             </Link>
           </>
@@ -55,10 +57,11 @@ export default function ForgotPassword() {
           <>
             <p>Enter your email address to receive a password reset link.</p>
 
-            <form onSubmit={handleSubmit} className="login-form">
+            <form onSubmit={handleSubmit} className={loginStyles["login-form"]}>
               <label htmlFor="email">Email</label>
 
               <Input
+                className={loginStyles["login-field"]}
                 id="email"
                 type="email"
                 value={email}
@@ -67,14 +70,14 @@ export default function ForgotPassword() {
                 autoComplete="email"
               />
 
-              {error && <p className="login-error">{error}</p>}
+              {error && <p className={loginStyles["login-error"]}>{error}</p>}
 
               <Button type="submit" variant="primary" disabled={loading}>
                 {loading ? "Sending..." : "Send reset link"}
               </Button>
             </form>
 
-            <Link href={routes.login} className="register-link">
+            <Link href={routes.login} className={loginStyles["register-link"]}>
               Back to login
             </Link>
           </>

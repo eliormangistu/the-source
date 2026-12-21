@@ -2,7 +2,9 @@ import { ErrorStateProps } from "@/lib/api/types";
 import { CommonMessage } from "@/lib/messages";
 import { Button, Card } from "@/components/ui";
 
-import "@/styles/components/error/_error-state.scss";
+
+import cardStyles from "../ui/Card.module.scss";
+import styles from "./ErrorState.module.scss";
 
 export default function ErrorState({
   title,
@@ -11,8 +13,8 @@ export default function ErrorState({
   onRetry,
 }: ErrorStateProps) {
   return (
-    <main className="error-page" aria-labelledby="error-title">
-      <Card className="error-page-card ui-card--square">
+    <main className={styles["error-page"]} aria-labelledby="error-title">
+      <Card className={`${styles["error-page-card"]} ${cardStyles["ui-card--square"]}`}>
         <h1 id="error-title">{title}</h1>
 
         <p>{message}</p>

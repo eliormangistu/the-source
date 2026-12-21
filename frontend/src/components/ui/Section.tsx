@@ -1,4 +1,5 @@
-import "@/styles/components/ui/_section.scss";
+import styles from "./Section.module.scss";
+
 
 interface SectionProps {
     children: React.ReactNode;
@@ -16,9 +17,9 @@ export default function Section({
     return (
         <section
             className={[
-                "section",
-                `section--${variant}`,
-                `section--spacing-${spacing}`,
+                styles.section,
+                styles[`section--${variant}`],
+                styles[`section--spacing-${spacing}`],
                 className,
             ]
                 .filter(Boolean)

@@ -7,6 +7,8 @@ import { routes } from "@/lib/routes";
 import { MobileNavProps } from "@/components/layout/nav-types";
 import { Button } from "@/components/ui";
 
+import headerStyles from "./Header.module.scss";
+
 export default function MobileNav({
   header,
   isOpen,
@@ -21,7 +23,7 @@ export default function MobileNav({
       <div ref={menuRef}>
         <Button
           type="button"
-          className="mobile-menu-button"
+          className={headerStyles["mobile-menu-button"]}
           onClick={() => setIsOpen(!isOpen)}
           aria-label={isOpen ? "Close navigation menu" : "Open navigation menu"}
           aria-expanded={isOpen}
@@ -30,10 +32,10 @@ export default function MobileNav({
         </Button>
 
         {isOpen && (
-          <nav className="mobile-nav" aria-label="Mobile navigation">
+          <nav className={headerStyles["mobile-nav"]} aria-label="Mobile navigation">
             <Link
               href={routes.home}
-              className="mobile-nav-button"
+              className={headerStyles["mobile-nav-button"]}
               onClick={() => setIsOpen(false)}
             >
               {header.home}
@@ -41,7 +43,7 @@ export default function MobileNav({
 
             <Link
               href={routes.discover}
-              className="mobile-nav-button"
+              className={headerStyles["mobile-nav-button"]}
               onClick={() => setIsOpen(false)}
             >
               {header.discover}
@@ -49,7 +51,7 @@ export default function MobileNav({
 
             <Link
               href={routes.create}
-              className="mobile-nav-button"
+              className={headerStyles["mobile-nav-button"]}
               onClick={() => setIsOpen(false)}
             >
               {header.create}
@@ -57,7 +59,7 @@ export default function MobileNav({
 
             <Link
               href={routes.journal}
-              className="mobile-nav-button"
+              className={headerStyles["mobile-nav-button"]}
               onClick={() => setIsOpen(false)}
             >
               {header.journal}
@@ -65,7 +67,7 @@ export default function MobileNav({
 
             <Link
               href={routes.shop}
-              className="mobile-nav-button"
+              className={headerStyles["mobile-nav-button"]}
               onClick={() => setIsOpen(false)}
             >
               {header.shop}
@@ -75,7 +77,7 @@ export default function MobileNav({
               <>
                 <Link
                   href={routes.account}
-                  className="mobile-nav-link"
+                  className={headerStyles["mobile-nav-link"]}
                   onClick={() => setIsOpen(false)}
                 >
                   {header.account}
@@ -83,7 +85,7 @@ export default function MobileNav({
 
                 <Button
                   type="button"
-                  className="mobile-nav-link"
+                  className={headerStyles["mobile-nav-link"]}
                   onClick={onLogout}
                 >
                   {header.logout}
@@ -92,7 +94,7 @@ export default function MobileNav({
             ) : (
               <Link
                 href={routes.login}
-                className="mobile-nav-link"
+                className={headerStyles["mobile-nav-link"]}
                 onClick={() => setIsOpen(false)}
               >
                 {header.login}

@@ -1,0 +1,50 @@
+.ui-button {
+  border: var(--border-thin);
+  border-radius: var(--radius-small);
+  font-family: var(--font-display);
+  font-weight: bold;
+  cursor: pointer;
+  transition:
+    transform 0.2s ease,
+    box-shadow 0.2s ease,
+    background-color 0.2s ease;
+
+  &:focus-visible {
+    outline-color: var(--color-sage);
+  }
+}
+
+.ui-button--primary {
+  width: 100%;
+
+  margin-top: 0.25rem;
+  padding: 0.75rem;
+
+  color: var(--color-light-cream);
+  background: linear-gradient(125deg, var(--color-citrus), var(--color-citrus));
+
+  font-size: 1.125rem;
+
+  box-shadow: 0 0.75rem 1.75rem rgba(157, 75, 49, 0.22);
+
+  transition:
+    transform 0.15s ease,
+    box-shadow 0.2s ease,
+    filter 0.2s ease;
+
+  &:hover:not(:disabled) {
+    transform: translateY(-0.125rem);
+    box-shadow: 0 1rem 2rem rgba(157, 75, 49, 0.28);
+    filter: saturate(1.08);
+  }
+
+  &:active:not(:disabled) {
+    transform: translateY(0);
+    box-shadow: none;
+  }
+
+  &:disabled {
+    opacity: 0.6;
+    cursor: not-allowed;
+  }
+}

@@ -4,7 +4,8 @@ import Image from "next/image";
 
 import { useContent } from "@/features/content";
 
-import "@/styles/layout/_footer.scss";
+
+import styles from "./Footer.module.scss";
 
 export default function Footer() {
   const { content, language, loading } = useContent();
@@ -16,7 +17,7 @@ export default function Footer() {
   const footer = content[language].footer;
 
   return (
-    <footer className="site-footer">
+    <footer className={styles["site-footer"]}>
       <p>
         {footer.copyright}
 

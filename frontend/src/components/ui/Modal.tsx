@@ -8,7 +8,8 @@ import { ModalProps } from "@/components/ui/modal-types";
 import Button from "./Button";
 import Card from "./Card";
 
-import "@/styles/components/ui/_modal.scss";
+
+import styles from "./Modal.module.scss";
 
 export default function Modal({
   isOpen,
@@ -42,7 +43,7 @@ export default function Modal({
 
   return (
     <div
-      className="modal-overlay"
+      className={styles["modal-overlay"]}
       role="presentation"
       onMouseDown={(event) => {
         if (event.target === event.currentTarget) {
@@ -52,7 +53,7 @@ export default function Modal({
     >
       <Card
         as="section"
-        className="modal"
+        className={styles.modal}
         role="dialog"
         aria-modal="true"
         aria-labelledby="modal-title"
@@ -63,10 +64,10 @@ export default function Modal({
 
         {children}
 
-        <div className="modal-actions">
+        <div className={styles["modal-actions"]}>
           <Button
             type="button"
-            className="modal-cancel-button"
+            className={styles["modal-cancel-button"]}
             onClick={onCancel}
           >
             {cancelLabel}
@@ -75,7 +76,7 @@ export default function Modal({
           {onConfirm && (
             <Button
               type="button"
-              className="modal-confirm-button"
+              className={styles["modal-confirm-button"]}
               onClick={onConfirm}
             >
               {confirmLabel}

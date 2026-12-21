@@ -11,7 +11,10 @@ import { handleDialogKeyDown } from "@/lib/accessibility";
 import { Trash2 } from "lucide-react";
 import { Button, Card, Image, Input } from "@/components/ui";
 
-import "@/styles/components/account/_account-details.scss";
+
+import accountStyles from "./Account.module.scss";
+
+import styles from "./AccountDetails.module.scss";
 
 interface accountDetailsProps {
   isOpen: boolean;
@@ -173,7 +176,7 @@ export default function AccountDetails({
 
   return (
     <div
-      className="account-details-overlay"
+      className={styles["account-details-overlay"]}
       role="presentation"
       onMouseDown={(event) => {
         if (event.target === event.currentTarget && !saving) {
@@ -184,7 +187,7 @@ export default function AccountDetails({
       <Card
         as="article"
         ref={dialogRef}
-        className="account-details-dialog"
+        className={styles["account-details-dialog"]}
         role="dialog"
         aria-modal="true"
         aria-labelledby="account-details-title"
@@ -193,7 +196,7 @@ export default function AccountDetails({
         <Button
           ref={closeButtonRef}
           type="button"
-          className="account-details-close"
+          className={styles["account-details-close"]}
           onClick={onClose}
           disabled={saving}
           aria-label="Close account editor"
@@ -203,12 +206,12 @@ export default function AccountDetails({
 
         <h2 id="account-details-title">Edit account</h2>
 
-        <div className="account-details-form">
-          <div className="account-details-avatar">
-            <div className="account-avatar-wrapper">
+        <div className={styles["account-details-form"]}>
+          <div className={styles["account-details-avatar"]}>
+            <div className={styles["account-avatar-wrapper"]}>
               <Button
                 type="button"
-                className="account-avatar"
+                className={styles["account-avatar"]}
                 onClick={() => avatarInputRef.current?.click()}
                 disabled={saving}
                 aria-label="Choose account picture"
@@ -219,10 +222,10 @@ export default function AccountDetails({
                     alt=""
                     width={128}
                     height={128}
-                    className="ui-image--avatar"
+                    className={accountStyles["ui-image--avatar"]}
                   />
                 ) : (
-                  <span className="account-avatar-placeholder">
+                  <span className={styles["account-avatar-placeholder"]}>
                     {name.charAt(0).toUpperCase() || "?"}
                   </span>
                 )}
@@ -231,7 +234,7 @@ export default function AccountDetails({
               {(user?.avatar_url || selectedAvatar) && !removeAvatar && (
                 <Button
                   type="button"
-                  className="account-avatar-remove-button"
+                  className={styles["account-avatar-remove-button"]}
                   onClick={handleAvatarRemoval}
                   disabled={saving}
                   aria-label="Remove account picture"
@@ -245,14 +248,14 @@ export default function AccountDetails({
               ref={avatarInputRef}
               type="file"
               accept="image/*"
-              className="account-avatar-input"
+              className={styles["account-avatar-input"]}
               onChange={handleAvatarChange}
             />
 
             <p>Click the image to upload a new picture</p>
           </div>
 
-          <label className="account-details-label" htmlFor="account-name">
+          <label className={styles["account-details-label"]} htmlFor="account-name">
             Name
             <Input
               id="account-name"
@@ -269,16 +272,16 @@ export default function AccountDetails({
           </label>
 
           {error && (
-            <p className="account-details-error" role="alert">
+            <p className={styles["account-details-error"]} role="alert">
               {error}
             </p>
           )}
         </div>
 
-        <div className="account-details-actions">
+        <div className={styles["account-details-actions"]}>
           <Button
             type="button"
-            className="account-details-cancel"
+            className={styles["account-details-cancel"]}
             onClick={onClose}
             disabled={saving}
           >
@@ -287,7 +290,7 @@ export default function AccountDetails({
 
           <Button
             type="button"
-            className="account-details-save"
+            className={styles["account-details-save"]}
             onClick={handleSave}
             disabled={saving}
           >

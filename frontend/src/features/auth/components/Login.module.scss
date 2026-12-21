@@ -1,16 +1,16 @@
-.register-page {
+.login-page {
   width: 100%;
 
   display: flex;
   align-items: center;
   justify-content: center;
 
-  padding: 1.25rem;
+  padding: 2.5rem 1.25rem;
 
   background: transparent;
 }
 
-.register-card {
+.login-card {
   width: 100%;
   max-width: 26.25rem;
   height: fit-content;
@@ -20,7 +20,7 @@
   backdrop-filter: blur(20px);
 }
 
-.register-card h1 {
+.login-card h1 {
   margin: 0 auto;
 
   color: var(--color-brown);
@@ -31,13 +31,13 @@
   text-transform: uppercase;
 }
 
-.register-form {
+.login-form {
   display: flex;
   flex-direction: column;
 }
 
-.register-form label {
-  margin-bottom: 0.375rem;
+.login-form label {
+  margin-bottom: 0.1875rem;
 
   color: var(--color-brown);
 
@@ -45,7 +45,7 @@
   font-weight: bold;
 }
 
-.register-error {
+.login-error {
   margin: -0.25rem 0 var(--space-md);
 
   color: var(--color-citrus);
@@ -55,39 +55,40 @@
   font-weight: bold;
 }
 
-.register-divider {
+.login-divider {
   display: flex;
   align-items: center;
   gap: 0.75rem;
 
-  margin: 0.4375rem 0;
-
-  &::before,
-  &::after {
-    content: "";
-
-    flex: 1;
-    height: 0.125rem;
-
-    background: var(--color-brown);
-  }
-
-  span {
-    color: var(--color-brown);
-
-    font-family: var(--font-display);
-    font-size: 0.875rem;
-    font-weight: bold;
-  }
+  margin: 0.625rem 0;
 }
 
-.google-register {
+.login-divider::before,
+.login-divider::after {
+  content: "";
+
+  flex: 1;
+
+  height: 0.125rem;
+
+  background: var(--color-brown);
+}
+
+.login-divider span {
+  color: var(--color-brown);
+
+  font-family: var(--font-display);
+  font-size: 0.875rem;
+  font-weight: bold;
+}
+
+.google-login {
   display: flex;
   justify-content: center;
 }
 
-.login-prompt {
-  margin: 0 auto;
+.register-prompt {
+  margin: 0.3125rem 0;
 
   color: var(--color-brown);
 
@@ -95,7 +96,7 @@
   text-align: center;
 }
 
-.login-link {
+.register-link {
   display: block;
 
   color: var(--color-brown);
@@ -109,35 +110,6 @@
     color: var(--color-citrus);
   }
 }
-
-.password-requirements {
-  list-style: none;
-  padding: 0;
-  font-size: 0.85rem;
-
-  li {
-    display: flex;
-    align-items: center;
-    gap: var(--space-sm);
-    margin-bottom: var(--space-xs);
-
-    &.valid {
-      color: var(--color-sage);
-    }
-
-    &.invalid {
-      color: var(--color-brown);
-      opacity: 0.6;
-    }
-  }
-}
-
-.password-match {
-  color: var(--color-sage);
-  font-size: 0.85rem;
-}
-
-.password-error {
-  color: var(--color-citrus);
-  font-size: 0.85rem;
+.login-form .login-field {
+  margin-bottom: 0.45rem;
 }

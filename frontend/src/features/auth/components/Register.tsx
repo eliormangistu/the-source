@@ -21,6 +21,8 @@ import PasswordRequirements from "./PasswordRequirements";
 import { MAX_PASSWORD_LENGTH, MIN_PASSWORD_LENGTH } from "../password-constants";
 import { isPasswordValid } from "../password-validation";
 
+import styles from "./Register.module.scss";
+
 export default function Register() {
   const router = useRouter();
 
@@ -75,14 +77,15 @@ export default function Register() {
   }
 
   return (
-    <main className="register-page">
-      <Card as="section" className="register-card" variant="retro">
+    <main className={styles["register-page"]}>
+      <Card as="section" className={styles["register-card"]} variant="retro">
         <h1>{registerContent.title}</h1>
 
-        <form onSubmit={handleSubmit} className="register-form">
+        <form onSubmit={handleSubmit} className={styles["register-form"]}>
           <label htmlFor="name">{registerContent.nameLabel}</label>
 
           <Input
+            className={styles["register-field"]}
             id="name"
             type="text"
             value={name}
@@ -94,6 +97,7 @@ export default function Register() {
           <label htmlFor="email">{registerContent.emailLabel}</label>
 
           <Input
+            className={styles["register-field"]}
             id="email"
             type="email"
             value={email}
@@ -105,6 +109,7 @@ export default function Register() {
           <label htmlFor="password">{registerContent.passwordLabel}</label>
 
           <Input
+            className={styles["register-field"]}
             id="password"
             type="password"
             value={password}
@@ -120,7 +125,7 @@ export default function Register() {
 
           <PasswordRequirements password={password} />
 
-          {error && <p className="register-error">{error}</p>}
+          {error && <p className={styles["register-error"]}>{error}</p>}
 
           <Button
             type="submit"
@@ -133,17 +138,17 @@ export default function Register() {
           </Button>
         </form>
 
-        <div className="register-divider">
+        <div className={styles["register-divider"]}>
           <span>{registerContent.dividerText}</span>
         </div>
 
-        <div className="google-register">
+        <div className={styles["google-register"]}>
           <GoogleLoginButton onLoginSuccess={handleGoogleLoginSuccess} />
         </div>
 
-        <p className="login-prompt">{registerContent.loginPrompt}</p>
+        <p className={styles["login-prompt"]}>{registerContent.loginPrompt}</p>
 
-        <Link href="/login" className="login-link">
+        <Link href="/login" className={styles["login-link"]}>
           {registerContent.loginLink}
         </Link>
       </Card>

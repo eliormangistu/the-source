@@ -13,6 +13,8 @@ import { ApiError } from "@/lib/api/error";
 import { ErrorMessage } from "@/lib/messages";
 import { Button, Card, Input } from "@/components/ui";
 
+import styles from "./Login.module.scss";
+
 export default function Login() {
   const router = useRouter();
   const { refreshUser } = useAuth();
@@ -66,14 +68,15 @@ export default function Login() {
   }
 
   return (
-    <main className="login-page">
-      <Card as="section" className="login-card" variant="retro">
+    <main className={styles["login-page"]}>
+      <Card as="section" className={styles["login-card"]} variant="retro">
         <h1>{loginContent.title}</h1>
 
-        <form onSubmit={handleSubmit} className="login-form">
+        <form onSubmit={handleSubmit} className={styles["login-form"]}>
           <label htmlFor="email">{loginContent.emailLabel}</label>
 
           <Input
+            className={styles["login-field"]}
             id="email"
             type="email"
             value={email}
@@ -85,6 +88,7 @@ export default function Login() {
           <label htmlFor="password">{loginContent.passwordLabel}</label>
 
           <Input
+            className={styles["login-field"]}
             id="password"
             type="password"
             value={password}
@@ -93,7 +97,7 @@ export default function Login() {
             autoComplete="current-password"
           />
 
-          {error && <p className="login-error">{error}</p>}
+          {error && <p className={styles["login-error"]}>{error}</p>}
 
           <div className="forgot-password">
             <Link href={routes.forgotPassword}>Forgot password?</Link>
@@ -104,17 +108,17 @@ export default function Login() {
           </Button>
         </form>
 
-        <div className="login-divider">
+        <div className={styles["login-divider"]}>
           <span>{loginContent.dividerText}</span>
         </div>
 
-        <div className="google-login">
+        <div className={styles["google-login"]}>
           <GoogleLoginButton onLoginSuccess={handleGoogleLoginSuccess} />
         </div>
 
-        <p className="register-prompt">{loginContent.registerPrompt}</p>
+        <p className={styles["register-prompt"]}>{loginContent.registerPrompt}</p>
 
-        <Link href="/register" className="register-link">
+        <Link href="/register" className={styles["register-link"]}>
           {loginContent.registerLink}
         </Link>
       </Card>

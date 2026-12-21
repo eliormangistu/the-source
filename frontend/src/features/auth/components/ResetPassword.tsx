@@ -14,6 +14,8 @@ import { isPasswordValid } from "../password-validation";
 import PasswordRequirements from "./PasswordRequirements";
 import { useContent } from "@/features/content";
 
+import registerStyles from "./Register.module.scss";
+
 export default function ResetPassword() {
   const router = useRouter();
   const searchParams = useSearchParams();
@@ -71,8 +73,8 @@ export default function ResetPassword() {
   }
 
   return (
-    <main className="register-page">
-      <Card as="section" className="register-card" variant="retro">
+    <main className={registerStyles["register-page"]}>
+      <Card as="section" className={registerStyles["register-card"]} variant="retro">
         <h1>Reset Password</h1>
 
         {success ? (
@@ -93,10 +95,11 @@ export default function ResetPassword() {
               Enter your new password below.
             </p>
 
-            <form onSubmit={handleSubmit} className="register-form">
+            <form onSubmit={handleSubmit} className={registerStyles["register-form"]}>
               <label htmlFor="password">New password</label>
 
               <Input
+                className={registerStyles["register-field"]}
                 id="password"
                 type="password"
                 value={password}
@@ -117,6 +120,7 @@ export default function ResetPassword() {
               </label>
 
               <Input
+                className={registerStyles["register-field"]}
                 id="confirmPassword"
                 type="password"
                 value={confirmPassword}
@@ -133,7 +137,9 @@ export default function ResetPassword() {
               {confirmPassword.length > 0 && (
                 <p
                   className={
-                    passwordsMatch ? "password-match" : "password-error"
+                    passwordsMatch
+                      ? registerStyles["password-match"]
+                      : registerStyles["password-error"]
                   }
                 >
                   {passwordsMatch
@@ -142,7 +148,7 @@ export default function ResetPassword() {
                 </p>
               )}
 
-              {error && <p className="register-error">{error}</p>}
+              {error && <p className={registerStyles["register-error"]}>{error}</p>}
 
               <Button
                 type="submit"
@@ -160,7 +166,7 @@ export default function ResetPassword() {
 
             <Link
               href={routes.forgotPassword}
-              className="login-link"
+              className={registerStyles["login-link"]}
             >
               Request a new reset link
             </Link>

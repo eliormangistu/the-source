@@ -1,4 +1,4 @@
-@use "../abstracts/mixins" as *;
+@use "../../../styles/abstracts/mixins" as *;
 
 .account-page {
   width: 100%;
@@ -422,4 +422,10 @@
   .account-cv-button {
     width: 100%;
   }
+}
+.ui-image--avatar {
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  border-radius: 50%;
 }

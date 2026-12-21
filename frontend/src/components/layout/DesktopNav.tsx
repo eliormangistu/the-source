@@ -7,6 +7,8 @@ import { routes } from "@/lib/routes";
 import { DesktopNavProps } from "@/components/layout/nav-types";
 import { Button } from "@/components/ui";
 
+import headerStyles from "./Header.module.scss";
+
 export default function DesktopNav({
   header,
   isUserMenuOpen,
@@ -18,7 +20,7 @@ export default function DesktopNav({
   userMenuRef,
 }: DesktopNavProps) {
   return (
-    <nav className="main-nav desktop-nav" aria-label="Main navigation">
+    <nav className={`${headerStyles["main-nav"]} ${headerStyles["desktop-nav"]}`} aria-label="Main navigation">
       <Link href={routes.home}>{header.home}</Link>
 
       <Link href={routes.discover}>{header.discover}</Link>
@@ -29,10 +31,10 @@ export default function DesktopNav({
 
       <Link href={routes.shop}>{header.shop}</Link>
 
-      <div className="user-menu" ref={userMenuRef}>
+      <div className={headerStyles["user-menu"]} ref={userMenuRef}>
         <Button
           type="button"
-          className="user-icon-button"
+          className={headerStyles["user-icon-button"]}
           onClick={() => setIsUserMenuOpen(!isUserMenuOpen)}
           aria-label={header.account}
           aria-expanded={isUserMenuOpen}
@@ -41,14 +43,14 @@ export default function DesktopNav({
         </Button>
 
         {isUserMenuOpen && (
-          <div className="user-dropdown">
+          <div className={headerStyles["user-dropdown"]}>
             {!authLoading && isAuthenticated ? (
               <>
-                <div className="user-email">{user?.email}</div>
+                <div className={headerStyles["user-email"]}>{user?.email}</div>
 
                 <Link
                   href={routes.account}
-                  className="account-link"
+                  className={headerStyles["account-link"]}
                   onClick={() => setIsUserMenuOpen(false)}
                 >
                   {header.account}
@@ -56,7 +58,7 @@ export default function DesktopNav({
 
                 <Button
                   type="button"
-                  className="logout-button"
+                  className={headerStyles["logout-button"]}
                   onClick={onLogout}
                 >
                   {header.logout}
@@ -65,7 +67,7 @@ export default function DesktopNav({
             ) : (
               <Link
                 href={routes.login}
-                className="user-login"
+                className={headerStyles["user-login"]}
                 onClick={() => setIsUserMenuOpen(false)}
               >
                 {header.login}
