@@ -4,17 +4,18 @@ import { useEffect, useRef, useState } from "react";
 import Link from "next/link";
 import { Moon, Sun } from "lucide-react";
 
-import { routes } from "@/routes/routes";
-import { useAuth } from "@/context/AuthContext";
-import { useContent } from "@/hooks/content";
-import { handleEscape } from "@/utils/accessibility";
+import { routes } from "@/lib/routes";
+import { useAuth } from "@/features/auth";
+import { useContent } from "@/features/content";
+import { handleEscape } from "@/lib/accessibility";
 import { useRouter } from "next/navigation";
 
-import DesktopNav from "@/components/navigation/DesktopNav";
-import MobileNav from "@/components/navigation/MobileNav";
+import DesktopNav from "@/components/layout/DesktopNav";
+import MobileNav from "@/components/layout/MobileNav";
 import { Button } from "@/components/ui";
 
-import "@/styles/layout/_header.scss";
+
+import styles from "./Header.module.scss";
 
 export default function Header() {
   const router = useRouter();
@@ -99,8 +100,8 @@ export default function Header() {
   }
 
   return (
-    <header className="site-header">
-      <Link href={routes.home} className="logo">
+    <header className={styles["site-header"]}>
+      <Link href={routes.home} className={styles.logo}>
         {header.logo}
       </Link>
 
@@ -117,7 +118,7 @@ export default function Header() {
 
       <Button
         type="button"
-        className="theme-toggle"
+        className={styles["theme-toggle"]}
         onClick={toggleTheme}
         aria-label={`Switch to ${theme === "dark" ? "light" : "dark"} mode`}
         title={`Switch to ${theme === "dark" ? "light" : "dark"} mode`}

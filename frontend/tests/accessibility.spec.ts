@@ -1,7 +1,7 @@
 import { test, expect } from "@playwright/test";
 import AxeBuilder from "@axe-core/playwright";
 
-import { routes } from "@/routes/routes";
+import { routes } from "@/lib/routes";
 
 const publicRoutes = [
   routes.home,

@@ -1,5 +1,7 @@
 import type { ComponentPropsWithRef, ElementType } from "react";
 
+import styles from "./Card.module.scss";
+
 type CardProps<T extends ElementType = "div"> = {
   as?: T;
   className?: string;
@@ -13,11 +15,13 @@ export default function Card<T extends ElementType = "div">({
   ...props
 }: CardProps<T>) {
   const Element = as ?? "div";
-  const variantClass = variant ? `ui-card--${variant}` : "";
+  const variantClass = variant ? styles[`ui-card--${variant}`] : "";
 
   return (
     <Element
-      className={`ui-card ${variantClass} ${className}`.trim()}
+      className={[styles["ui-card"], variantClass, className]
+        .filter(Boolean)
+        .join(" ")}
       {...props}
     />
   );

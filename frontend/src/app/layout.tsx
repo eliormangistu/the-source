@@ -2,9 +2,11 @@ import type { Metadata } from "next";
 
 import "./global.scss";
 
-import Header from "../components/layout/Header";
-import Footer from "../components/layout/Footer";
-import Providers from "./providers/providers";
+import Header from "@/components/layout/Header";
+import Footer from "@/components/layout/Footer";
+import Providers from "@/providers/Providers";
+
+import styles from "./layout.module.scss";
 
 export const metadata: Metadata = {
   title: {
@@ -24,10 +26,10 @@ export default function RootLayout({
     <html lang="en">
       <body>
         <Providers>
-          <div className="app-layout">
+          <div className={styles["app-layout"]}>
             <Header />
 
-            <div className="app-content">{children}</div>
+            <div className={styles["app-content"]}>{children}</div>
 
             <Footer />
           </div>

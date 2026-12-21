@@ -1,5 +1,7 @@
 import type { ComponentPropsWithRef } from "react";
 
+import styles from "./Button.module.scss";
+
 type ButtonProps = ComponentPropsWithRef<"button"> & {
   variant?: "primary";
 };
@@ -9,11 +11,13 @@ export default function Button({
   variant,
   ...props
 }: ButtonProps) {
-  const variantClass = variant ? `ui-button--${variant}` : "";
+  const variantClass = variant ? styles[`ui-button--${variant}`] : "";
 
   return (
     <button
-      className={`ui-button ${variantClass} ${className}`.trim()}
+      className={
+        [styles["ui-button"], variantClass, className].filter(Boolean).join(" ")
+      }
       {...props}
     />
   );

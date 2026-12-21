@@ -1,8 +1,9 @@
 "use client";
 
-import "@/styles/pages/_home.scss";
 
-import { useContent } from "@/hooks/content";
+import { useContent } from "@/features/content";
+
+import styles from "./home.module.scss";
 
 export default function HomePage() {
   // const { content, language, loading } = useContent();
@@ -18,7 +19,7 @@ export default function HomePage() {
   // const home = content[language].homepage;
 
   return (
-    <main className="home-page">
+    <main className={styles["home-page"]}>
       <h1>THE SOURCE</h1>
     </main>
   );

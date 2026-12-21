@@ -1,5 +1,4 @@
-import "@/styles/pages/_login.scss";
-import Login from "@/components/auth/Login";
+import { Login } from "@/features/auth";
 
 export default function LoginPage() {
   return <Login />;
